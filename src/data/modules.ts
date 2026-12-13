@@ -1,4 +1,35 @@
-import type { BenefitCard, EngineeringPillar, FeatureModule } from '@domain/index';
+import type { AppScreen, BenefitCard, EngineeringPillar, FeatureModule } from '@domain/index';
+
+export const APP_SCREENS: readonly AppScreen[] = [
+  {
+    id: 'home',
+    label: 'Beranda',
+    lightSrc: '/screenshots/home-light.webp',
+    darkSrc: '/screenshots/home-dark.webp',
+    alt: 'Tangkapan layar Beranda aplikasi AllKos',
+  },
+  {
+    id: 'duit',
+    label: 'Duit',
+    lightSrc: '/screenshots/duit-light.webp',
+    darkSrc: '/screenshots/duit-dark.webp',
+    alt: 'Tangkapan layar fitur Duit aplikasi AllKos',
+  },
+  {
+    id: 'karier',
+    label: 'Karier',
+    lightSrc: '/screenshots/career-light.webp',
+    darkSrc: '/screenshots/career-dark.webp',
+    alt: 'Tangkapan layar fitur Karier aplikasi AllKos',
+  },
+  {
+    id: 'kos',
+    label: 'Kos',
+    lightSrc: '/screenshots/kos-light.webp',
+    darkSrc: '/screenshots/kos-dark.webp',
+    alt: 'Tangkapan layar fitur Kamar dan Kos aplikasi AllKos',
+  },
+];
 
 export const FEATURE_MODULES: readonly FeatureModule[] = [
   {

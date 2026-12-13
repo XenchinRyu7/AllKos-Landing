@@ -1,3 +1,11 @@
+export interface AppScreen {
+  readonly id: string;
+  readonly label: string;
+  readonly lightSrc: string;
+  readonly darkSrc: string;
+  readonly alt: string;
+}
+
 export interface FeatureModule {
   readonly id: string;
   readonly title: string;

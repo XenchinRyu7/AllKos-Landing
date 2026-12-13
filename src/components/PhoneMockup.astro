@@ -1,40 +1,100 @@
 ---
+import type { AppScreen } from '@domain/index';
+import { APP_SCREENS } from '@data/modules';
+
 interface Props {
-  lightSrc?: string;
-  darkSrc?: string;
-  alt?: string;
+  screens?: readonly AppScreen[];
 }
 
-const {
-  lightSrc = '/screenshots/today-light.png',
-  darkSrc = '/screenshots/today-dark.png',
-  alt = 'Pratinjau layar utama AllKos',
-} = Astro.props;
+const { screens = APP_SCREENS } = Astro.props;
 ---
 
-<div class="mx-auto w-full max-w-[258px] sm:max-w-[274px]">
+<div class="mx-auto flex w-full max-w-[272px] flex-col items-center sm:max-w-[292px]" data-phone-showcase>
   <div
-    class="rounded-[34px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2 shadow-[0_20px_48px_-22px_rgba(66,136,201,0.28)] dark:shadow-[0_24px_54px_-22px_rgba(0,0,0,0.72)]"
+    class="w-full max-w-[244px] rounded-[34px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2 shadow-[0_20px_48px_-22px_rgba(66,136,201,0.28)] sm:max-w-[258px] dark:shadow-[0_24px_54px_-22px_rgba(0,0,0,0.72)]"
   >
     <div class="overflow-hidden rounded-[26px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)]">
-      <img
-        src={lightSrc}
-        alt={alt}
-        width="780"
-        height="1688"
-        fetchpriority="high"
-        decoding="async"
-        class="phone-img-light block h-auto w-full"
-      />
-      <img
-        src={darkSrc}
-        alt={alt}
-        width="780"
-        height="1688"
-        fetchpriority="high"
-        decoding="async"
-        class="phone-img-dark block h-auto w-full"
-      />
+      {
+        screens.map((screen, idx) => (
+          <div
+            data-screen-panel={screen.id}
+            role="tabpanel"
+            aria-labelledby={`screen-tab-${screen.id}`}
+            hidden={idx !== 0}
+          >
+            <img
+              src={screen.lightSrc}
+              alt={screen.alt}
+              width="900"
+              height="2001"
+              fetchpriority={idx === 0 ? 'high' : undefined}
+              loading={idx === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+              class="phone-img-light block h-auto w-full"
+            />
+            <img
+              src={screen.darkSrc}
+              alt={screen.alt}
+              width="900"
+              height="2001"
+              fetchpriority={idx === 0 ? 'high' : undefined}
+              loading={idx === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+              class="phone-img-dark block h-auto w-full"
+            />
+          </div>
+        ))
+      }
     </div>
   </div>
+
+  <div
+    role="tablist"
+    aria-label="Pilih tampilan layar AllKos"
+    class="mt-3.5 inline-flex items-center gap-1 rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-1"
+  >
+    {
+      screens.map((screen, idx) => (
+        <button
+          id={`screen-tab-${screen.id}`}
+          type="button"
+          role="tab"
+          data-screen-tab={screen.id}
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          class={`min-h-[36px] rounded-[8px] px-3 text-[12.5px] font-semibold whitespace-nowrap transition-colors ${
+            idx === 0
+              ? 'bg-[var(--blue-primary)] text-white'
+              : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-surface-subtle)] hover:text-[var(--ink-primary)]'
+          }`}
+        >
+          {screen.label}
+        </button>
+      ))
+    }
+  </div>
 </div>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll('[data-phone-showcase]').forEach(function (root) {
+      var tabs = root.querySelectorAll('[data-screen-tab]');
+      var panels = root.querySelectorAll('[data-screen-panel]');
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var targetId = tab.getAttribute('data-screen-tab');
+          tabs.forEach(function (t) {
+            var active = t.getAttribute('data-screen-tab') === targetId;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.classList.toggle('bg-[var(--blue-primary)]', active);
+            t.classList.toggle('text-white', active);
+            t.classList.toggle('text-[var(--ink-secondary)]', !active);
+          });
+          panels.forEach(function (p) {
+            p.hidden = p.getAttribute('data-screen-panel') !== targetId;
+          });
+        });
+      });
+    });
+  })();
+</script>
