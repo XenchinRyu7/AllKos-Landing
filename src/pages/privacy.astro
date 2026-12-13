@@ -1,0 +1,190 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { SITE_INFO } from '@data/navigation';
+import type { SiteMeta } from '@domain/index';
+
+const meta: SiteMeta = {
+  title: 'Kebijakan Privasi | AllKos',
+  description:
+    'Kebijakan Privasi resmi AllKos (All for Anak Kos): penyimpanan 100% lokal di perangkat, tanpa server pelacakan, cadangan opsional Google Drive appDataFolder (drive.appdata), dan hak penghapusan data.',
+  canonicalPath: '/privacy',
+};
+---
+
+<BaseLayout meta={meta}>
+  <article class="mx-auto max-w-4xl px-5 py-16 sm:px-8 lg:py-20">
+    <header class="border-b border-[var(--border-hairline)] pb-8">
+      <p class="section-label">DOKUMEN LEGAL · KEBIJAKAN PRIVASI</p>
+      <h1 class="mt-4 text-[32px] leading-[1.14] sm:text-[42px]">
+        Kebijakan Privasi AllKos
+      </h1>
+      <p class="tabular-nums mt-3 text-[14px] text-[var(--ink-secondary)]">
+        Berlaku efektif: 13 Desember 2026 · Berlaku untuk aplikasi Android, iOS, dan situs allkos.app
+      </p>
+    </header>
+
+    <!-- Summary Callout -->
+    <section class="mt-8 rounded-[16px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6">
+      <p class="section-label">RINGKASAN SINGKAT</p>
+      <ul class="mt-3 space-y-2 text-[14.5px] leading-relaxed text-[var(--ink-primary)]">
+        <li class="flex items-start gap-2.5">
+          <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--blue-primary)]" aria-hidden="true" />
+          <span>Seluruh catatan keuangan, karier, kamar, habit, dan brankas disimpan 100% lokal di perangkat kamu.</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--blue-primary)]" aria-hidden="true" />
+          <span>AllKos tidak mengoperasikan server backend pengguna, tidak menampilkan iklan, dan tidak menanamkan SDK pelacakan pihak ketiga.</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--blue-primary)]" aria-hidden="true" />
+          <span>Cadangan cloud bersifat opsional, dienkripsi AES-256-GCM sebelum diunggah, dan hanya masuk ke folder aplikasi pribadi di Google Drive (<code>drive.appdata</code>) atau iCloud milikmu sendiri.</span>
+        </li>
+      </ul>
+    </section>
+
+    <div class="mt-10 space-y-10 text-[15px] leading-[1.75] text-[var(--ink-secondary)]">
+      <section>
+        <h2 class="text-[21px]">1. Arsitektur Penyimpanan Lokal (Local-First)</h2>
+        <p class="mt-3">
+          AllKos (All for Anak Kos) dirancang dengan prinsip local-first. Seluruh data yang kamu masukkan ke
+          dalam modul Duit, Karier, Celengan &amp; Trip, Kamar &amp; Agenda, Makan &amp; Habit, serta Brankas
+          &amp; Aset disimpan langsung di dalam database SQLite (mode WAL) pada penyimpanan internal perangkat
+          Android atau iOS milikmu.
+        </p>
+        <p class="mt-3">
+          Pengembang AllKos tidak mengumpulkan, menerima, menyimpan, atau memiliki akses ke isi catatan
+          keuangan, daftar lamaran kerja, maupun catatan brankas kamu di server mana pun.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-[21px]">2. Data yang Tidak Kami Kumpulkan</h2>
+        <p class="mt-3">
+          AllKos tidak mewajibkan pembuatan akun. Kami tidak mengumpulkan nama lengkap, nomor telepon, alamat
+          tempat tinggal, lokasi GPS, kontak perangkat, data rekening bank, pengenal iklan (Advertising ID),
+          ataupun analitik perilaku penggunaan.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-[21px]">3. Cadangan Opsional Google Drive (<code>drive.appdata</code>) dan iCloud</h2>
+        <p class="mt-3">
+          Kamu dapat memilih untuk mengaktifkan cadangan harian otomatis agar datamu aman saat berganti
+          perangkat. Fitur ini sepenuhnya opsional dan nonaktif secara bawaan.
+        </p>
+        <ul class="mt-3 space-y-2.5 pl-5 list-disc">
+          <li>
+            <strong class="font-semibold text-[var(--ink-primary)]">Cakupan izin minimal Google OAuth:</strong>
+            Pada Android, AllKos hanya meminta cakupan <code>https://www.googleapis.com/auth/drive.appdata</code>
+            (<code>appDataFolder</code>). Cakupan ini hanya mengizinkan AllKos membaca dan menulis file cadangan
+            di ruang tersembunyi khusus aplikasi AllKos pada akun Google Drive milikmu sendiri. AllKos tidak
+            dapat melihat, membaca, mengubah, atau menghapus file, dokumen, foto, maupun folder lain di Google
+            Drive kamu.
+          </li>
+          <li>
+            <strong class="font-semibold text-[var(--ink-primary)]">Enkripsi sebelum unggah:</strong>
+            Sebelum file cadangan dikirim dari perangkatmu ke Google Drive <code>appDataFolder</code> atau
+            iCloud pribadi, database terlebih dahulu dienkripsi secara lokal menggunakan AES-256-GCM oleh Rust Core.
+          </li>
+          <li>
+            <strong class="font-semibold text-[var(--ink-primary)]">Kepatuhan Google API Services User Data Policy:</strong>
+            Penggunaan dan pemrosesan informasi yang diterima dari Google API oleh AllKos mematuhi sepenuhnya
+            <em>Google API Services User Data Policy</em>, termasuk ketentuan <em>Limited Use</em>. Data dari
+            Google Drive hanya digunakan untuk mencadangkan dan memulihkan database AllKos milik pengguna, dan
+            tidak pernah dibagikan kepada pihak ketiga, dijual, digunakan untuk iklan, maupun digunakan untuk
+            melatih model kecerdasan buatan.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-[21px]">4. Autentikasi Biometrik &amp; Kunci Perangkat</h2>
+        <p class="mt-3">
+          Modul Brankas &amp; Aset memanfaatkan mekanisme autentikasi bawaan sistem operasi (Android
+          BiometricPrompt dan iOS LocalAuthentication untuk sidik jari, Face ID, atau PIN perangkat). Proses
+          verifikasi biometrik ditangani sepenuhnya oleh sistem operasi perangkatmu. AllKos tidak pernah
+          menerima, membaca, atau menyimpan data biometrik mentah.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-[21px]">5. Izin Perangkat yang Digunakan</h2>
+        <p class="mt-3">
+          AllKos hanya meminta izin perangkat sebatas kebutuhan fitur yang kamu aktifkan:
+        </p>
+        <ul class="mt-3 space-y-2 pl-5 list-disc">
+          <li>
+            <strong class="font-semibold text-[var(--ink-primary)]">Notifikasi lokal:</strong>
+            untuk mengirim pengingat jatuh tempo tagihan kos, stok kamar (token listrik, galon, laundry),
+            jadwal wawancara, dan servis motor langsung dari perangkat.
+          </li>
+          <li>
+            <strong class="font-semibold text-[var(--ink-primary)]">Penyimpanan / berbagi file sistem:</strong>
+            hanya saat kamu secara eksplisit menekan tombol ekspor CSV atau salinan database.
+          </li>
+          <li>
+            <strong class="font-semibold text-[var(--ink-primary)]">Akses jaringan internet:</strong>
+            hanya digunakan apabila kamu mengaktifkan cadangan Google Drive atau iCloud.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-[21px]">6. Ekspor dan Penghapusan Data</h2>
+        <p class="mt-3">
+          Kamu memegang kendali penuh atas seluruh datamu setiap saat:
+        </p>
+        <ul class="mt-3 space-y-2.5 pl-5 list-disc">
+          <li>
+            <strong class="font-semibold text-[var(--ink-primary)]">Ekspor data:</strong>
+            Gunakan fitur ekspor 1 ketukan di dalam aplikasi untuk menyalin data dalam format CSV atau file
+            database SQLite.
+          </li>
+          <li>
+            <strong class="font-semibold text-[var(--ink-primary)]">Menghapus data lokal:</strong>
+            Menghapus data aplikasi lewat pengaturan sistem operasi atau menghapus instalasi (uninstall) AllKos
+            akan menghapus seluruh database lokal secara permanen dari perangkatmu.
+          </li>
+          <li>
+            <strong class="font-semibold text-[var(--ink-primary)]">Menghapus cadangan cloud dan mencabut akses Google:</strong>
+            Jika kamu sebelumnya mengaktifkan cadangan Google Drive, kamu dapat menghapus file cadangan
+            langsung dari menu Pengaturan Cadangan di AllKos, serta mencabut izin akses AllKos kapan saja
+            melalui halaman
+            <a
+              href="https://myaccount.google.com/permissions"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-medium text-[var(--blue-link)] underline underline-offset-4"
+            >
+              Keamanan Akun Google
+            </a>.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-[21px]">7. Privasi Anak</h2>
+        <p class="mt-3">
+          AllKos ditujukan untuk mahasiswa dan pekerja dewasa muda, bukan untuk anak di bawah usia 13 tahun.
+          Karena AllKos tidak mengumpulkan data pribadi ke server mana pun, kami juga tidak menyimpan data
+          pribadi anak di bawah umur.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-[21px]">8. Perubahan Kebijakan &amp; Kontak</h2>
+        <p class="mt-3">
+          Jika terdapat pembaruan pada Kebijakan Privasi ini, kami akan memperbarui tanggal berlaku efektif di
+          bagian atas halaman ini. Pertanyaan mengenai privasi atau permintaan bantuan terkait penghapusan data
+          dapat dikirimkan ke
+          <a
+            href={`mailto:${SITE_INFO.contactEmail}`}
+            class="font-medium text-[var(--blue-link)] underline underline-offset-4"
+          >
+            {SITE_INFO.contactEmail}
+          </a>.
+        </p>
+      </section>
+    </div>
+  </article>
+</BaseLayout>
