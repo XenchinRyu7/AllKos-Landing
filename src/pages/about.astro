@@ -1,59 +1,35 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
-import { ENGINEERING_PILLARS } from '@data/modules';
 import { SITE_INFO } from '@data/navigation';
 import type { SiteMeta } from '@domain/index';
 
 const meta: SiteMeta = {
-  title: 'Tentang AllKos | Cerita Pengembang & Arsitektur Local-First',
+  title: 'Tentang AllKos | Cerita & Prinsip Produk',
   description:
-    'Kenapa AllKos dibangun sebagai aplikasi independen 100% lokal dengan Rust Core, Jetpack Compose, dan SwiftUI untuk anak kos Indonesia.',
+    'Kenapa AllKos dibuat untuk membantu mahasiswa dan pekerja awal karier mengatur hidup di kos secara lebih rapi dan pribadi.',
   canonicalPath: '/about',
 };
 
 const principles = [
   {
     number: '01',
-    title: 'Data milik pengguna, bukan aset perusahaan',
-    body: 'Catatan pengeluaran, gaji pertama, dan daftar lamaran kerja adalah informasi pribadi. AllKos tidak membangun backend pengguna karena dari awal tidak ada alasan mengumpulkan data tersebut di server pihak ketiga.',
+    title: 'Data milikmu sendiri',
+    body: 'Catatan pengeluaran, gaji pertama, dan daftar lamaran kerja adalah urusan pribadi. Semua catatan disimpan langsung di HP kamu tanpa perlu dikirim ke server lain.',
   },
   {
     number: '02',
-    title: 'Cepat dipakai dalam hitungan detik',
-    body: 'Anak kos mencatat pengeluaran di kasir warung atau mengecek catatan wawancara di dalam kereta. Aplikasi harus terbuka instan, ringan di baterai, dan tidak memaksa layar loading jaringan.',
+    title: 'Cepat dibuka kapan saja',
+    body: 'Mencatat jajan di kasir warung atau mengecek jadwal wawancara di kereta harus langsung kebuka tanpa menunggu loading atau sinyal.',
   },
   {
     number: '03',
-    title: 'Satu tempat untuk urusan yang saling terhubung',
-    body: 'Tagihan kos memengaruhi batas jajan harian. Stok token listrik dan jadwal servis motor memengaruhi arus kas minggu ini. Enam fitur AllKos sengaja dirangkai agar kamu tidak perlu berpindah empat aplikasi terpisah.',
+    title: 'Satu tempat untuk urusan harian kos',
+    body: 'Tagihan kos memengaruhi batas jajan harian. Stok token listrik dan jadwal servis motor memengaruhi pengeluaran minggu ini. Semua dirangkai dalam satu aplikasi.',
   },
   {
     number: '04',
-    title: 'Bebas keluar kapan saja',
-    body: 'Tidak ada penguncian format. Fitur ekspor CSV dan salinan database SQLite tersedia langsung dari perangkat agar kamu selalu memegang kendali penuh atas catatanmu sendiri.',
-  },
-] as const;
-
-const stackRows = [
-  {
-    layer: 'Inti Logika & Enkripsi',
-    tech: 'Rust Core (UniFFI / FFI)',
-    role: 'Menangani perhitungan safe-to-spend, pipeline karier, kriptografi AES-256-GCM, serta validasi data yang identik di Android dan iOS.',
-  },
-  {
-    layer: 'Penyimpanan Lokal',
-    tech: 'SQLite (WAL Mode)',
-    role: 'Menyimpan seluruh catatan langsung di perangkat dengan baca-tulis cepat, transaksi aman, dan ukuran file yang ringkas.',
-  },
-  {
-    layer: 'Aplikasi Android',
-    tech: 'Kotlin + Jetpack Compose',
-    role: 'Antarmuka native Android dengan dukungan BiometricPrompt untuk Brankas, notifikasi lokal, dan cadangan Google Drive appDataFolder.',
-  },
-  {
-    layer: 'Aplikasi iOS',
-    tech: 'Swift + SwiftUI',
-    role: 'Antarmuka native iOS dengan dukungan Face ID / Touch ID untuk Brankas, notifikasi lokal, dan cadangan iCloud pribadi.',
+    title: 'Bebas ekspor kapan pun kamu mau',
+    body: 'Catatanmu tidak pernah dikunci. Kamu bisa menyalin atau mengekspor data kapan saja tanpa syarat tambahan.',
   },
 ] as const;
 ---
@@ -62,18 +38,18 @@ const stackRows = [
   <section class="border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]">
     <div class="container-wide py-16 lg:py-20">
       <p class="section-label">TENTANG ALLKOS</p>
-      <h1 class="mt-4 text-[34px] leading-[1.12] sm:text-[44px]">
-        Dibangun secara independen dari kebutuhan nyata hidup di kos.
+      <h1 class="mt-4 max-w-3xl text-[34px] leading-[1.12] sm:text-[44px]">
+        Dibuat dari kebutuhan sehari-hari hidup di kos.
       </h1>
-      <p class="mt-5 text-[16px] leading-relaxed text-[var(--ink-secondary)] sm:text-[17px]">
+      <p class="mt-5 max-w-3xl text-[16px] leading-relaxed text-[var(--ink-secondary)] sm:text-[17px]">
         AllKos lahir dari masalah sederhana: menjelang akhir bulan, sering kali kita bingung berapa uang yang
-        benar-benar aman dipakai hari ini setelah dipotong sewa kos, listrik, dan cicilan rutin. Di saat yang
-        sama, lamaran kerja tersebar di banyak tab, token listrik sering lupa dicek, dan catatan penting
+        benar-benar aman dipakai hari ini setelah dipotong sewa kos, listrik, dan kebutuhan rutin. Di saat
+        bersamaan, lamaran kerja tersebar di banyak tempat, token listrik lupa dicek, dan catatan penting
         tercecer di chat ke diri sendiri.
       </p>
-      <p class="mt-4 text-[16px] leading-relaxed text-[var(--ink-secondary)]">
-        Alih-alih membuat layanan langganan berbasis cloud yang mengumpulkan data pengguna, AllKos dikerjakan
-        sebagai perangkat lunak lokal-first yang jujur, cepat, dan menghormati ruang pribadi pemilik HP.
+      <p class="mt-4 max-w-3xl text-[16px] leading-relaxed text-[var(--ink-secondary)]">
+        AllKos dibuat secara independen agar anak kos punya satu aplikasi yang ringan, rapi, dan menghormati
+        privasi pemilik HP.
       </p>
     </div>
   </section>
@@ -81,13 +57,13 @@ const stackRows = [
   <!-- Product Principles -->
   <section class="container-wide py-16 lg:py-20">
     <div class="max-w-2xl">
-      <p class="section-label">PRINSIP PRODUK</p>
+      <p class="section-label">PRINSIP ALLKOS</p>
       <h2 class="mt-3 text-[26px] sm:text-[32px]">
-        Empat aturan dasar yang menjaga AllKos tetap ringan dan jujur.
+        Empat pegangan yang menjaga AllKos tetap simpel.
       </h2>
     </div>
 
-    <div class="mt-10 grid gap-4 md:grid-cols-2">
+    <div class="mt-10 grid gap-5 md:grid-cols-2">
       {
         principles.map((item) => (
           <article class="hairline-card rounded-[16px] p-6">
@@ -100,65 +76,21 @@ const stackRows = [
         ))
       }
     </div>
-  </section>
 
-  <!-- Engineering Stack -->
-  <section class="border-t border-[var(--border-hairline)] bg-[var(--bg-surface)]">
-    <div class="container-wide py-16 lg:py-20">
-      <div class="grid gap-10 lg:grid-cols-12">
-        <div class="lg:col-span-4">
-          <p class="section-label">TUMPUKAN TEKNOLOGI</p>
-          <h2 class="mt-3 text-[26px] sm:text-[30px]">
-            Satu Rust Core, dua aplikasi native.
-          </h2>
-          <p class="mt-3 text-[14.5px] leading-relaxed text-[var(--ink-secondary)]">
-            Menggunakan Rust untuk logika inti dan enkripsi memungkinkan perbaikan bug serta perhitungan finansial
-            dirilis serentak untuk Android dan iOS tanpa mengorbankan rasa native di masing-masing sistem operasi.
-          </p>
-        </div>
-
-        <div class="lg:col-span-8">
-          <div class="divide-y divide-[var(--border-hairline)] rounded-[16px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)]">
-            {
-              stackRows.map((row) => (
-                <div class="grid gap-2 p-5 sm:grid-cols-12 sm:gap-4">
-                  <div class="sm:col-span-4">
-                    <p class="section-label">{row.layer}</p>
-                    <p class="mt-1 text-[15px] font-semibold text-[var(--ink-primary)]">{row.tech}</p>
-                  </div>
-                  <p class="text-[14px] leading-relaxed text-[var(--ink-secondary)] sm:col-span-8">
-                    {row.role}
-                  </p>
-                </div>
-              ))
-            }
-          </div>
-        </div>
-      </div>
-
-      <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {
-          ENGINEERING_PILLARS.map((pillar) => (
-            <div class="rounded-[14px] border border-[var(--border-hairline)] bg-[var(--bg-surface-subtle)] p-5">
-              <p class="section-label">{pillar.code}</p>
-              <p class="mt-2 text-[14px] font-semibold text-[var(--ink-primary)]">{pillar.title}</p>
-            </div>
-          ))
-        }
-      </div>
-
-      <div class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-hairline)] pt-8">
-        <p class="text-[14px] text-[var(--ink-secondary)]">
-          Ingin tahu bagaimana data diproses atau ingin berdiskusi soal pengembangan?
-        </p>
-        <div class="flex flex-wrap gap-3">
-          <a href="/privacy" class="btn-secondary text-[14px]">
-            Baca Kebijakan Privasi
-          </a>
-          <a href={`mailto:${SITE_INFO.contactEmail}`} class="btn-primary text-[14px]">
-            Hubungi Pengembang
-          </a>
-        </div>
+    <div class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-hairline)] pt-8">
+      <p class="text-[14.5px] text-[var(--ink-secondary)]">
+        Punya masukan atau ingin membaca soal privasi dan rilis terbaru?
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a href="/privacy" class="btn-secondary text-[14px]">
+          Baca Kebijakan Privasi
+        </a>
+        <a href="/community" class="btn-secondary text-[14px]">
+          Buka Komunitas
+        </a>
+        <a href={`mailto:${SITE_INFO.contactEmail}`} class="btn-primary text-[14px]">
+          Hubungi Pengembang
+        </a>
       </div>
     </div>
   </section>
