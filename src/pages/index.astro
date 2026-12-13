@@ -3,15 +3,15 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import AmbientAura from '@components/AmbientAura.astro';
 import PhoneMockup from '@components/PhoneMockup.astro';
 import FeatureBento from '@components/FeatureBento.astro';
-import { ENGINEERING_PILLARS, FEATURE_MODULES } from '@data/modules';
+import { FEATURE_MODULES, PRIVACY_BENEFITS } from '@data/modules';
 import { FAQ_ITEMS } from '@data/faq';
 import { SITE_INFO } from '@data/navigation';
 import type { SiteMeta } from '@domain/index';
 
 const meta: SiteMeta = {
-  title: 'AllKos (All for Anak Kos) | Pengelola Hidup Anak Kos 100% Lokal',
+  title: 'AllKos (All for Anak Kos) | Hidup Anak Kos, Lebih Rapi',
   description:
-    'Aplikasi lokal-first untuk anak kos Indonesia: batas jajan harian, pipeline lamaran kerja, celengan, stok kamar, habit, dan brankas terenkripsi AES-256-GCM di Android dan iOS.',
+    'Atur jajan harian, lamaran kerja, stok kamar, dan tabungan dalam satu aplikasi cepat untuk anak kos di Android dan iOS.',
   canonicalPath: '/',
 };
 
@@ -40,50 +40,32 @@ const softwareAppJsonLd = {
 ---
 
 <BaseLayout meta={meta} jsonLd={softwareAppJsonLd}>
-  <!-- Hero Section -->
+  <!-- Hero Section (cleanly above the fold on 1280x800) -->
   <section class="relative overflow-hidden border-b border-[var(--border-hairline)]">
     <AmbientAura />
-    <div class="relative mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
-      <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+    <div class="container-wide relative py-10 sm:py-12 lg:py-14">
+      <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
         <div class="lg:col-span-7">
           <p class="section-label">ALLKOS · ALL FOR ANAK KOS</p>
-          <h1 class="mt-4 text-[36px] leading-[1.1] sm:text-[48px] lg:text-[54px]">
-            Urus duit, karier, dan kamar kos dari satu aplikasi yang 100% lokal di HP kamu.
+          <h1 class="mt-3 text-[40px] leading-[1.08] sm:text-[54px] lg:text-[64px]">
+            Hidup anak kos, lebih rapi.
           </h1>
-          <p class="mt-5 max-w-xl text-[16px] leading-relaxed text-[var(--ink-secondary)] sm:text-[17px]">
-            Dirancang khusus untuk mahasiswa dan pekerja awal karier yang tinggal di kos. Cepat dibuka saat
-            antre makan siang, tetap jalan tanpa sinyal, dan tidak mengirim catatan pribadimu ke server mana pun.
+          <p class="mt-4 max-w-xl text-[17px] leading-relaxed text-[var(--ink-secondary)] sm:text-[18px]">
+            Atur jajan harian, lamaran kerja, stok kamar, dan tabungan dalam satu aplikasi cepat.
           </p>
 
-          <div class="mt-8 flex flex-wrap items-center gap-3">
+          <div class="mt-7 flex flex-wrap items-center gap-3">
             <a href="#unduh" class="btn-primary">
-              Lihat ketersediaan rilis
+              Unduh AllKos
             </a>
-            <a href="#modul" class="btn-secondary">
-              Lihat enam modul inti
+            <a href="#fitur" class="btn-secondary">
+              Lihat 6 Fitur
             </a>
           </div>
 
-          <dl class="mt-12 grid gap-4 border-t border-[var(--border-hairline)] pt-7 sm:grid-cols-3">
-            <div>
-              <dt class="section-label">PENYIMPANAN</dt>
-              <dd class="mt-1.5 text-[14px] font-semibold text-[var(--ink-primary)]">
-                SQLite WAL lokal di perangkat
-              </dd>
-            </div>
-            <div>
-              <dt class="section-label">MESIN INTI</dt>
-              <dd class="mt-1.5 text-[14px] font-semibold text-[var(--ink-primary)]">
-                Rust Core + Compose &amp; SwiftUI
-              </dd>
-            </div>
-            <div>
-              <dt class="section-label">CADANGAN OPSIONAL</dt>
-              <dd class="mt-1.5 text-[14px] font-semibold text-[var(--ink-primary)]">
-                Drive appDataFolder / iCloud
-              </dd>
-            </div>
-          </dl>
+          <p class="mt-6 max-w-lg text-[14px] text-[var(--ink-secondary)]">
+            Data tersimpan langsung di HP kamu, dengan opsi cadangan otomatis ke Google Drive.
+          </p>
         </div>
 
         <div class="lg:col-span-5">
@@ -93,197 +75,155 @@ const softwareAppJsonLd = {
     </div>
   </section>
 
-  <!-- 6-Module Bento Showcase -->
-  <section id="modul" class="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-24">
-    <div class="max-w-2xl">
-      <p class="section-label">ENAM MODUL INTI</p>
-      <h2 class="mt-3 text-[28px] sm:text-[36px]">
-        Semua kebutuhan harian anak kos, disusun rapi tanpa iklan atau fitur berlebihan.
-      </h2>
-      <p class="mt-3 text-[15px] leading-relaxed text-[var(--ink-secondary)]">
-        Setiap modul berdiri pada database lokal yang sama sehingga batas jajan harian, tagihan kos, dan target
-        tabungan selalu selaras.
+  <!-- 6 Fitur Utama -->
+  <section id="fitur" class="container-wide py-16 lg:py-20">
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <p class="section-label">6 FITUR UTAMA</p>
+        <h2 class="mt-2.5 text-[28px] sm:text-[36px]">
+          Semua urusan harian kos, satu tempat.
+        </h2>
+      </div>
+      <p class="max-w-md text-[14.5px] text-[var(--ink-secondary)]">
+        Tanpa iklan, tanpa berpindah aplikasi, dirancang pas untuk rutinitas anak kos.
       </p>
     </div>
 
-    <div class="mt-10">
-      <FeatureBento modules={FEATURE_MODULES} />
+    <div class="mt-9">
+      <FeatureBento features={FEATURE_MODULES} />
     </div>
   </section>
 
-  <!-- Local-First & Rust Core Engineering Strip -->
-  <section
-    id="arsitektur"
-    class="border-y border-[var(--strip-border)] bg-[var(--strip-bg)] text-[var(--strip-ink)]"
-  >
-    <div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-24">
-      <div class="grid gap-12 lg:grid-cols-12">
-        <div class="lg:col-span-5">
-          <p class="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8AC0F5]">
-            PRIVASI ZERO-BACKEND &amp; RUST CORE
-          </p>
-          <h2 class="mt-3 text-[28px] text-[#F5F7FA] sm:text-[34px]">
-            Tidak ada server AllKos yang menyimpan catatan keuangan atau lamaran kerjamu.
-          </h2>
-          <p class="mt-4 text-[15px] leading-relaxed text-[var(--strip-muted)]">
-            Sebagian besar aplikasi pencatat keuangan meminta login dan menyimpan riwayat transaksimu di cloud
-            mereka. AllKos memilih arsitektur sebaliknya: seluruh data hidup di penyimpanan HP kamu sendiri,
-            dilindungi enkripsi AES-256-GCM saat dicadangkan.
-          </p>
-          <div class="mt-7 flex flex-wrap gap-3">
-            <a
-              href="/privacy"
-              class="inline-flex min-h-[44px] items-center justify-center rounded-[10px] bg-[#5795D9] px-4 py-2.5 text-[14px] font-semibold text-[#0B121C] transition-colors hover:bg-[#6DA4DF]"
-            >
-              Baca Kebijakan Privasi
-            </a>
-            <a
-              href="/about"
-              class="inline-flex min-h-[44px] items-center justify-center rounded-[10px] border border-[var(--strip-border)] bg-[var(--strip-surface)] px-4 py-2.5 text-[14px] font-semibold text-[#F5F7FA] transition-colors hover:border-[#5795D9]"
-            >
-              Detail tumpukan teknologi
-            </a>
-          </div>
-        </div>
-
-        <div class="grid gap-4 sm:grid-cols-2 lg:col-span-7">
-          {
-            ENGINEERING_PILLARS.map((pillar) => (
-              <article class="rounded-[14px] border border-[var(--strip-border)] bg-[var(--strip-surface)] p-5">
-                <p class="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8AC0F5]">
-                  {pillar.code}
-                </p>
-                <h3 class="mt-2.5 text-[17px] text-[#F5F7FA]">{pillar.title}</h3>
-                <p class="mt-2 text-[14px] leading-relaxed text-[var(--strip-muted)]">
-                  {pillar.detail}
-                </p>
-              </article>
-            ))
-          }
-        </div>
+  <!-- Simple Human Privacy & Convenience Band -->
+  <section class="border-y border-[var(--border-hairline)] bg-[var(--bg-surface)]">
+    <div class="container-wide py-14 lg:py-16">
+      <div class="max-w-2xl">
+        <p class="section-label">RINGAN &amp; PRIBADI</p>
+        <h2 class="mt-2.5 text-[26px] sm:text-[32px]">
+          Langsung pakai tanpa bikin akun.
+        </h2>
       </div>
-    </div>
-  </section>
 
-  <!-- Community Callout -->
-  <section id="komunitas" class="mx-auto max-w-6xl px-5 py-20 sm:px-8">
-    <div class="hairline-card rounded-[18px] p-6 sm:p-10">
-      <div class="grid items-center gap-8 lg:grid-cols-12">
-        <div class="lg:col-span-8">
-          <p class="section-label">KOMUNITAS &amp; CATATAN RILIS</p>
-          <h2 class="mt-3 text-[24px] sm:text-[30px]">
-            Dibangun terbuka bersama masukan langsung dari sesama anak kos.
-          </h2>
-          <p class="mt-3 max-w-2xl text-[15px] leading-relaxed text-[var(--ink-secondary)]">
-            Punya usulan format Patungan WhatsApp, kategori tagihan kos, atau menemukan bug di perangkatmu?
-            Diskusikan di GitHub Discussions dan pantau perkembangan rilis di halaman komunitas.
-          </p>
-        </div>
-        <div class="flex flex-col gap-3 sm:flex-row lg:col-span-4 lg:flex-col">
-          <a href="/community" class="btn-primary w-full">
-            Buka halaman Komunitas
-          </a>
-          <a
-            href={SITE_INFO.discussionsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-secondary w-full"
-          >
-            GitHub Discussions
-          </a>
-        </div>
+      <div class="mt-8 grid gap-5 md:grid-cols-3">
+        {
+          PRIVACY_BENEFITS.map((item) => (
+            <article class="flex items-start gap-4 rounded-[16px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-5">
+              <img
+                src={item.illustration}
+                alt={item.illustrationAlt}
+                width="640"
+                height="640"
+                loading="lazy"
+                decoding="async"
+                class="h-16 w-16 shrink-0 object-contain sm:h-20 sm:w-20"
+              />
+              <div>
+                <h3 class="text-[17px]">{item.title}</h3>
+                <p class="mt-1.5 text-[14px] leading-relaxed text-[var(--ink-secondary)]">
+                  {item.summary}
+                </p>
+              </div>
+            </article>
+          ))
+        }
       </div>
     </div>
   </section>
 
   <!-- Concise FAQ -->
-  <section id="faq" class="border-t border-[var(--border-hairline)] bg-[var(--bg-surface)]">
-    <div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-24">
-      <div class="grid gap-12 lg:grid-cols-12">
-        <div class="lg:col-span-4">
-          <p class="section-label">PERTANYAAN UMUM</p>
-          <h2 class="mt-3 text-[28px] sm:text-[32px]">
-            Hal yang paling sering ditanyakan soal data dan perangkat.
-          </h2>
-          <p class="mt-3 text-[14px] leading-relaxed text-[var(--ink-secondary)]">
-            Jika pertanyaanmu belum terjawab di sini, kamu bisa membaca{' '}
-            <a href="/privacy" class="font-medium text-[var(--blue-link)] underline underline-offset-4">
-              Kebijakan Privasi
-            </a>{' '}
-            atau mengirim email ke{' '}
-            <a
-              href={`mailto:${SITE_INFO.contactEmail}`}
-              class="font-medium text-[var(--blue-link)] underline underline-offset-4"
-            >
-              {SITE_INFO.contactEmail}
-            </a>.
-          </p>
-        </div>
+  <section id="faq" class="container-wide py-16">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <p class="section-label">PERTANYAAN UMUM</p>
+        <h2 class="mt-2.5 text-[26px] sm:text-[32px]">
+          Yang sering ditanyakan.
+        </h2>
+        <p class="mt-3 text-[14px] leading-relaxed text-[var(--ink-secondary)]">
+          Detail lengkap soal privasi ada di{' '}
+          <a href="/privacy" class="font-medium text-[var(--blue-link)] underline underline-offset-4">
+            Kebijakan Privasi
+          </a>{' '}
+          atau hubungi{' '}
+          <a
+            href={`mailto:${SITE_INFO.contactEmail}`}
+            class="font-medium text-[var(--blue-link)] underline underline-offset-4"
+          >
+            {SITE_INFO.contactEmail}
+          </a>.
+        </p>
+      </div>
 
-        <div class="divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)] lg:col-span-8">
-          {
-            FAQ_ITEMS.map((item) => (
-              <details class="group py-5">
-                <summary class="flex min-h-[44px] list-none items-center justify-between gap-4 text-left text-[16px] font-semibold text-[var(--ink-primary)] marker:hidden">
-                  <span>{item.question}</span>
-                  <span
-                    class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[6px] border border-[var(--border-hairline)] text-[16px] font-medium text-[var(--ink-secondary)] transition-transform group-open:rotate-45"
-                    aria-hidden="true"
-                  >
-                    +
-                  </span>
-                </summary>
-                <p class="mt-3 pr-8 text-[14.5px] leading-relaxed text-[var(--ink-secondary)]">
-                  {item.answer}
-                </p>
-              </details>
-            ))
-          }
-        </div>
+      <div class="divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)] lg:col-span-8">
+        {
+          FAQ_ITEMS.map((item) => (
+            <details class="group py-4">
+              <summary class="flex min-h-[44px] list-none items-center justify-between gap-4 text-left text-[15.5px] font-semibold text-[var(--ink-primary)] marker:hidden">
+                <span>{item.question}</span>
+                <span
+                  class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[6px] border border-[var(--border-hairline)] text-[16px] font-medium text-[var(--ink-secondary)] transition-transform group-open:rotate-45"
+                  aria-hidden="true"
+                >
+                  +
+                </span>
+              </summary>
+              <p class="mt-2.5 pr-8 text-[14px] leading-relaxed text-[var(--ink-secondary)]">
+                {item.answer}
+              </p>
+            </details>
+          ))
+        }
       </div>
     </div>
   </section>
 
-  <!-- Download CTA -->
-  <section id="unduh" class="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-24">
-    <div class="hairline-card relative overflow-hidden rounded-[20px] p-7 sm:p-12">
+  <!-- Focused Download CTA -->
+  <section id="unduh" class="container-wide pb-16 pt-4">
+    <div class="hairline-card relative overflow-hidden rounded-[22px] p-7 sm:p-10 lg:p-12">
       <AmbientAura />
       <div class="relative grid items-center gap-8 lg:grid-cols-12">
-        <div class="lg:col-span-7">
-          <p class="section-label">RILIS ANDROID &amp; IOS</p>
-          <h2 class="mt-3 text-[28px] sm:text-[36px]">
-            Siap merapikan keuangan dan urusan kos tanpa ribet login?
+        <div class="lg:col-span-6">
+          <p class="section-label">UNDUH ALLKOS</p>
+          <h2 class="mt-2.5 text-[28px] sm:text-[36px]">
+            Mulai rapikan rutinitas kosmu hari ini.
           </h2>
-          <p class="mt-3 max-w-xl text-[15px] leading-relaxed text-[var(--ink-secondary)]">
-            AllKos sedang memasuki tahap uji coba publik untuk Android (Jetpack Compose) dan persiapan
-            TestFlight untuk iOS (SwiftUI). Pantau tautan rilis resmi dan catatan pembaruan lewat halaman
-            komunitas.
+          <p class="mt-3 max-w-lg text-[15px] leading-relaxed text-[var(--ink-secondary)]">
+            Tersedia untuk Android (beta publik) dan persiapan TestFlight untuk iOS. Ikuti rilis terbaru atau
+            beri masukan di komunitas.
           </p>
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            <a href="/community#changelog" class="btn-primary">
+              Cek Rilis Terbaru
+            </a>
+            <a
+              href={SITE_INFO.discussionsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-secondary"
+            >
+              GitHub Discussions
+            </a>
+          </div>
         </div>
 
-        <div class="space-y-3 lg:col-span-5">
-          <div class="rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-surface-subtle)] p-4">
-            <div class="flex items-center justify-between gap-3">
-              <div>
-                <p class="text-[14px] font-semibold text-[var(--ink-primary)]">Android (Jetpack Compose)</p>
-                <p class="text-[13px] text-[var(--ink-secondary)]">Tahap beta publik · Google Play segera hadir</p>
-              </div>
-              <a href="/community#changelog" class="btn-primary text-[13px]">
-                Cek Rilis
-              </a>
+        <div class="grid gap-3 sm:grid-cols-2 lg:col-span-6">
+          <div class="flex items-center justify-between gap-4 rounded-[14px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4">
+            <div>
+              <p class="text-[15px] font-semibold text-[var(--ink-primary)]">Android</p>
+              <p class="text-[13px] text-[var(--ink-secondary)]">Beta publik · Google Play segera hadir</p>
             </div>
+            <a href="/community#changelog" class="btn-primary text-[13px]">
+              Cek Rilis
+            </a>
           </div>
 
-          <div class="rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-surface-subtle)] p-4">
-            <div class="flex items-center justify-between gap-3">
-              <div>
-                <p class="text-[14px] font-semibold text-[var(--ink-primary)]">iOS (SwiftUI)</p>
-                <p class="text-[13px] text-[var(--ink-secondary)]">Persiapan TestFlight · Rust Core bersama</p>
-              </div>
-              <a href="/community#roadmap" class="btn-secondary text-[13px]">
-                Lihat Progres
-              </a>
+          <div class="flex items-center justify-between gap-4 rounded-[14px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4">
+            <div>
+              <p class="text-[15px] font-semibold text-[var(--ink-primary)]">iOS</p>
+              <p class="text-[13px] text-[var(--ink-secondary)]">Persiapan TestFlight</p>
             </div>
+            <a href="/community#roadmap" class="btn-secondary text-[13px]">
+              Lihat Progres
+            </a>
           </div>
         </div>
       </div>
