@@ -43,13 +43,11 @@ export default function AllKosWaitlist() {
     setIsPending(true);
     setFallbackHref(null);
 
-    const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY;
     const controller = new AbortController();
     const timeoutId = window.setTimeout(() => controller.abort(), 10000);
 
     try {
-      if (!accessKey) throw new Error("PUBLIC_WEB3FORMS_KEY is not configured");
-      const res = await fetch("https://api.web3forms.com/submit", {
+      const res = await fetch("/api/waitlist", {
         method: "POST",
         signal: controller.signal,
         headers: {
@@ -57,21 +55,21 @@ export default function AllKosWaitlist() {
           Accept: "application/json",
         },
         body: JSON.stringify({
-          access_key: accessKey,
-          subject: `[AllKos Waitlist Play Store] ${cleaned}`,
-          from_name: "AllKos Waitlist",
           email: cleaned,
-          email_google_play: cleaned,
-          sumber: "allkos.saefulrohman.dev/waitlist",
+          source: "allkos.saefulrohman.dev/waitlist",
         }),
       });
 
       const data = await res.json().catch(() => null);
-      if (!res.ok || !data?.success) throw new Error(data?.message || `HTTP ${res.status}`);
+      if (!res.ok || !data?.ok) throw new Error(data?.error || `HTTP ${res.status}`);
 
       setSubmittedEmail(cleaned);
       setEmail("");
-      toast.success("Email kamu sudah masuk daftar tunggu AllKos!");
+      toast.success(
+        data.alreadyRegistered
+          ? "Email kamu sudah tercatat sebelumnya di daftar tunggu AllKos."
+          : "Email kamu sudah masuk daftar tunggu AllKos!"
+      );
     } catch {
       const subject = encodeURIComponent(`[AllKos Waitlist Play Store] ${cleaned}`);
       const body = encodeURIComponent(

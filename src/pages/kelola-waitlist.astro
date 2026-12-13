@@ -1,0 +1,328 @@
+---
+import '@fontsource-variable/plus-jakarta-sans';
+import '@styles/global.css';
+---
+
+<!doctype html>
+<html lang="id" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Kelola Waitlist | AllKos</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+  </head>
+  <body class="min-h-screen bg-[#0a0a0b] text-[#f5f5f7] antialiased">
+    <main class="mx-auto max-w-4xl px-5 py-10 sm:px-8">
+      <header class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6">
+        <div class="flex items-center gap-3">
+          <img src="/images/allkos-icon.png" alt="" width="28" height="28" class="rounded-md" />
+          <div>
+            <h1 class="text-xl font-semibold tracking-tight text-white">Daftar Waitlist AllKos</h1>
+            <p class="text-xs text-white/55">Akses internal · Penyimpanan privat Vercel Blob</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <a
+            href="/"
+            class="inline-flex min-h-[38px] items-center rounded-lg border border-white/15 px-3 text-xs font-medium text-white/75 hover:bg-white/5 hover:text-white"
+          >
+            Beranda
+          </a>
+          <button
+            type="button"
+            id="logout-btn"
+            hidden
+            class="inline-flex min-h-[38px] items-center rounded-lg border border-white/15 px-3 text-xs font-medium text-white/75 hover:bg-white/5 hover:text-white cursor-pointer"
+          >
+            Keluar
+          </button>
+        </div>
+      </header>
+
+      <!-- LOGIN GATE -->
+      <section id="auth-section" class="mx-auto mt-16 max-w-sm rounded-2xl border border-white/10 bg-[#111318] p-6">
+        <h2 class="text-base font-semibold text-white">Masukkan kunci akses</h2>
+        <p class="mt-1 text-xs text-white/60">
+          Gunakan nilai <code>WAITLIST_ADMIN_SECRET</code> untuk membuka tabel pendaftar.
+        </p>
+        <form id="auth-form" class="mt-4 space-y-3">
+          <label for="secret-input" class="sr-only">Kunci akses</label>
+          <input
+            id="secret-input"
+            type="password"
+            required
+            autocomplete="current-password"
+            placeholder="Kunci akses..."
+            class="w-full min-h-[42px] rounded-lg border border-white/15 bg-[#0a0a0b] px-3.5 text-sm text-white placeholder:text-white/40 focus:border-[#6ba8ff] focus:outline-none"
+          />
+          <p id="auth-error" class="text-xs text-rose-400" hidden></p>
+          <button
+            type="submit"
+            id="auth-submit"
+            class="w-full min-h-[42px] rounded-lg bg-white text-sm font-semibold text-[#0a0a0b] hover:bg-white/90 cursor-pointer disabled:opacity-60"
+          >
+            Buka Tabel
+          </button>
+        </form>
+      </section>
+
+      <!-- TABLE SECTION -->
+      <section id="table-section" hidden class="mt-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#111318] p-4">
+          <div>
+            <p class="text-xs text-white/55">Total email terdaftar</p>
+            <p class="mt-0.5 text-2xl font-semibold tabular-nums text-white">
+              <span id="total-count">0</span>
+              <span class="text-sm font-normal text-white/50"> / 12 target minimum Play Store</span>
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              id="refresh-btn"
+              class="inline-flex min-h-[40px] items-center rounded-lg border border-white/15 bg-white/5 px-3.5 text-xs font-medium text-white hover:bg-white/10 cursor-pointer"
+            >
+              Muat ulang
+            </button>
+            <button
+              type="button"
+              id="copy-all-btn"
+              class="inline-flex min-h-[40px] items-center rounded-lg bg-white px-4 text-xs font-semibold text-[#0a0a0b] hover:bg-white/90 cursor-pointer"
+            >
+              Salin Semua Email (Play Console)
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-3">
+          <label for="search-input" class="sr-only">Cari email</label>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Cari email..."
+            class="w-full max-w-xs min-h-[40px] rounded-lg border border-white/15 bg-[#111318] px-3.5 text-sm text-white placeholder:text-white/40 focus:border-[#6ba8ff] focus:outline-none"
+          />
+          <span id="copy-status" class="text-xs text-[#6ba8ff]" aria-live="polite"></span>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-white/10 bg-[#111318]">
+          <table class="w-full border-collapse text-left text-sm">
+            <thead>
+              <tr class="border-b border-white/10 text-xs text-white/55">
+                <th class="px-4 py-3 font-medium w-12">#</th>
+                <th class="px-4 py-3 font-medium">Email Google Play</th>
+                <th class="px-4 py-3 font-medium">Waktu Daftar</th>
+                <th class="px-4 py-3 font-medium text-right w-24">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="waitlist-tbody" class="divide-y divide-white/[0.06]"></tbody>
+          </table>
+          <p id="empty-state" class="px-4 py-10 text-center text-sm text-white/50" hidden>
+            Belum ada email yang terdaftar.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <script is:inline>
+      (function () {
+        var STORAGE_KEY = 'allkos_waitlist_secret';
+        var authSection = document.getElementById('auth-section');
+        var tableSection = document.getElementById('table-section');
+        var authForm = document.getElementById('auth-form');
+        var secretInput = document.getElementById('secret-input');
+        var authError = document.getElementById('auth-error');
+        var authSubmit = document.getElementById('auth-submit');
+        var logoutBtn = document.getElementById('logout-btn');
+        var refreshBtn = document.getElementById('refresh-btn');
+        var copyAllBtn = document.getElementById('copy-all-btn');
+        var copyStatus = document.getElementById('copy-status');
+        var searchInput = document.getElementById('search-input');
+        var totalCount = document.getElementById('total-count');
+        var tbody = document.getElementById('waitlist-tbody');
+        var emptyState = document.getElementById('empty-state');
+
+        var allEntries = [];
+        var currentSecret = sessionStorage.getItem(STORAGE_KEY) || '';
+
+        function formatTime(iso) {
+          try {
+            return new Intl.DateTimeFormat('id-ID', {
+              dateStyle: 'medium',
+              timeStyle: 'short',
+            }).format(new Date(iso));
+          } catch (e) {
+            return iso;
+          }
+        }
+
+        function renderTable() {
+          var q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+          var filtered = q
+            ? allEntries.filter(function (e) {
+                return e.email.toLowerCase().indexOf(q) !== -1;
+              })
+            : allEntries;
+
+          if (totalCount) totalCount.textContent = String(allEntries.length);
+          if (!tbody || !emptyState) return;
+
+          tbody.innerHTML = '';
+          if (filtered.length === 0) {
+            emptyState.hidden = false;
+            emptyState.textContent = q ? 'Tidak ada email yang cocok.' : 'Belum ada email yang terdaftar.';
+            return;
+          }
+
+          emptyState.hidden = true;
+          filtered.forEach(function (entry, idx) {
+            var tr = document.createElement('tr');
+            tr.className = 'hover:bg-white/[0.02]';
+
+            var tdNum = document.createElement('td');
+            tdNum.className = 'px-4 py-3 text-xs tabular-nums text-white/45';
+            tdNum.textContent = String(idx + 1);
+
+            var tdEmail = document.createElement('td');
+            tdEmail.className = 'px-4 py-3 font-medium text-white';
+            tdEmail.textContent = entry.email;
+
+            var tdDate = document.createElement('td');
+            tdDate.className = 'px-4 py-3 text-xs tabular-nums text-white/60';
+            tdDate.textContent = formatTime(entry.createdAt);
+
+            var tdAct = document.createElement('td');
+            tdAct.className = 'px-4 py-3 text-right';
+            var delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'text-xs text-rose-400 hover:text-rose-300 cursor-pointer px-2 py-1';
+            delBtn.textContent = 'Hapus';
+            delBtn.addEventListener('click', function () {
+              deleteEntry(entry.email);
+            });
+            tdAct.appendChild(delBtn);
+
+            tr.appendChild(tdNum);
+            tr.appendChild(tdEmail);
+            tr.appendChild(tdDate);
+            tr.appendChild(tdAct);
+            tbody.appendChild(tr);
+          });
+        }
+
+        function loadEntries(secret) {
+          if (authSubmit) authSubmit.disabled = true;
+          if (authError) authError.hidden = true;
+
+          fetch('/api/admin-waitlist', {
+            headers: { 'x-admin-secret': secret },
+          })
+            .then(function (res) {
+              return res.json().then(function (data) {
+                return { ok: res.ok, status: res.status, data: data };
+              });
+            })
+            .then(function (result) {
+              if (!result.ok || !result.data.ok) {
+                throw new Error(result.data && result.data.error ? result.data.error : 'Gagal memuat');
+              }
+              currentSecret = secret;
+              sessionStorage.setItem(STORAGE_KEY, secret);
+              allEntries = result.data.entries || [];
+              if (authSection) authSection.hidden = true;
+              if (tableSection) tableSection.hidden = false;
+              if (logoutBtn) logoutBtn.hidden = false;
+              renderTable();
+            })
+            .catch(function (err) {
+              sessionStorage.removeItem(STORAGE_KEY);
+              if (authSection) authSection.hidden = false;
+              if (tableSection) tableSection.hidden = true;
+              if (logoutBtn) logoutBtn.hidden = true;
+              if (authError) {
+                authError.textContent = err.message || 'Kunci akses salah.';
+                authError.hidden = false;
+              }
+            })
+            .finally(function () {
+              if (authSubmit) authSubmit.disabled = false;
+            });
+        }
+
+        function deleteEntry(email) {
+          if (!confirm('Hapus ' + email + ' dari daftar?')) return;
+          fetch('/api/admin-waitlist?email=' + encodeURIComponent(email), {
+            method: 'DELETE',
+            headers: { 'x-admin-secret': currentSecret },
+          })
+            .then(function (res) {
+              return res.json();
+            })
+            .then(function (data) {
+              if (data.ok) {
+                allEntries = data.entries || [];
+                renderTable();
+              }
+            });
+        }
+
+        if (authForm) {
+          authForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var val = secretInput ? secretInput.value.trim() : '';
+            if (val) loadEntries(val);
+          });
+        }
+
+        if (logoutBtn) {
+          logoutBtn.addEventListener('click', function () {
+            sessionStorage.removeItem(STORAGE_KEY);
+            currentSecret = '';
+            allEntries = [];
+            if (secretInput) secretInput.value = '';
+            if (authSection) authSection.hidden = false;
+            if (tableSection) tableSection.hidden = true;
+            logoutBtn.hidden = true;
+          });
+        }
+
+        if (refreshBtn) {
+          refreshBtn.addEventListener('click', function () {
+            if (currentSecret) loadEntries(currentSecret);
+          });
+        }
+
+        if (searchInput) {
+          searchInput.addEventListener('input', renderTable);
+        }
+
+        if (copyAllBtn) {
+          copyAllBtn.addEventListener('click', function () {
+            var emails = allEntries
+              .map(function (e) {
+                return e.email;
+              })
+              .join(', ');
+            if (!emails) {
+              if (copyStatus) copyStatus.textContent = 'Belum ada email untuk disalin.';
+              return;
+            }
+            navigator.clipboard.writeText(emails).then(function () {
+              if (copyStatus) {
+                copyStatus.textContent = allEntries.length + ' email disalin (siap paste ke Play Console).';
+                setTimeout(function () {
+                  copyStatus.textContent = '';
+                }, 3500);
+              }
+            });
+          });
+        }
+
+        if (currentSecret) {
+          loadEntries(currentSecret);
+        }
+      })();
+    </script>
+  </body>
+</html>
