@@ -3,11 +3,9 @@ import type { NavItem } from '@domain/index';
 export const SITE_INFO = {
   brandName: 'AllKos',
   fullName: 'AllKos (All for Anak Kos)',
-  siteUrl: 'https://allkos.app',
-  contactEmail: 'halo@allkos.app',
-  githubRepoUrl: 'https://github.com/XenchinRyu7/AllKos-Landing',
-  discussionsUrl: 'https://github.com/XenchinRyu7/AllKos-Landing/discussions',
-  issuesUrl: 'https://github.com/XenchinRyu7/AllKos-Landing/issues',
+  siteUrl: 'https://allkos.saefulrohman.dev',
+  contactEmail: 'allkos@saefulrohman.dev',
+  discordUrl: 'https://discord.gg/YPtnKZwN7D',
   defaultOgImage: '/og-cover.png',
 } as const;
 

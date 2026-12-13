@@ -19,7 +19,7 @@ const meta: SiteMeta = {
         Kebijakan Privasi AllKos
       </h1>
       <p class="tabular-nums mt-3 text-[14px] text-[var(--ink-secondary)]">
-        Berlaku efektif: 13 Desember 2026 · Berlaku untuk aplikasi Android, iOS, dan situs allkos.app
+        Berlaku efektif: 13 Desember 2026 · Berlaku untuk aplikasi Android, iOS, dan situs allkos.saefulrohman.dev
       </p>
     </header>
 
@@ -37,7 +37,7 @@ const meta: SiteMeta = {
         </li>
         <li class="flex items-start gap-2.5">
           <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--blue-primary)]" aria-hidden="true" />
-          <span>Cadangan cloud bersifat opsional, dienkripsi AES-256-GCM sebelum diunggah, dan hanya masuk ke folder aplikasi pribadi di Google Drive (<code>drive.appdata</code>) atau iCloud milikmu sendiri.</span>
+          <span>Cadangan cloud bersifat opsional, dikirim lewat koneksi terenkripsi HTTPS langsung ke folder aplikasi pribadi di Google Drive (<code>drive.appdata</code>) atau iCloud milikmu sendiri, dengan catatan rahasia di dalam Brankas tetap terenkripsi AES-256-GCM.</span>
         </li>
       </ul>
     </section>
@@ -82,9 +82,11 @@ const meta: SiteMeta = {
             Drive kamu.
           </li>
           <li>
-            <strong class="font-semibold text-[var(--ink-primary)]">Enkripsi sebelum unggah:</strong>
-            Sebelum file cadangan dikirim dari perangkatmu ke Google Drive <code>appDataFolder</code> atau
-            iCloud pribadi, database terlebih dahulu dienkripsi secara lokal menggunakan AES-256-GCM oleh Rust Core.
+            <strong class="font-semibold text-[var(--ink-primary)]">Transmisi terenkripsi &amp; keamanan Brankas:</strong>
+            File cadangan database dikirim langsung dari perangkatmu ke Google Drive <code>appDataFolder</code>
+            atau iCloud pribadi melalui koneksi terenkripsi HTTPS/TLS tanpa melalui server perantara. Seluruh
+            catatan sensitif yang disimpan di dalam fitur Brankas tetap tersimpan dalam bentuk terenkripsi
+            AES-256-GCM secara lokal.
           </li>
           <li>
             <strong class="font-semibold text-[var(--ink-primary)]">Kepatuhan Google API Services User Data Policy:</strong>
@@ -124,7 +126,9 @@ const meta: SiteMeta = {
           </li>
           <li>
             <strong class="font-semibold text-[var(--ink-primary)]">Akses jaringan internet:</strong>
-            hanya digunakan apabila kamu mengaktifkan cadangan Google Drive atau iCloud.
+            hanya digunakan apabila kamu mengaktifkan cadangan Google Drive atau iCloud, serta saat kamu secara
+            eksplisit menekan tombol Ambil Link di fitur Karier untuk membaca ringkasan lowongan dari URL yang
+            kamu masukkan.
           </li>
         </ul>
       </section>

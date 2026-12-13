@@ -3,33 +3,23 @@ import { SITE_INFO } from './navigation';
 
 export const COMMUNITY_CHANNELS: readonly CommunityChannel[] = [
   {
-    id: 'github-discussions',
-    name: 'GitHub Discussions',
-    role: 'Diskusi fitur & masukan',
+    id: 'discord-allkos',
+    name: 'Discord AllKos',
+    role: 'Komunitas, beta tester & masukan',
     description:
-      'Tempat mengusulkan ide perbaikan fitur Duit, Karier, atau pengingat kamar bersama pengguna lain.',
-    href: SITE_INFO.discussionsUrl,
-    ctaLabel: 'Buka GitHub Discussions',
-    external: true,
-  },
-  {
-    id: 'github-issues',
-    name: 'Laporan Bug',
-    role: 'Pelaporan kendala aplikasi',
-    description:
-      'Menemukan tampilan terpotong atau kendala di perangkatmu? Kirim laporan singkat agar cepat diperbaiki.',
-    href: SITE_INFO.issuesUrl,
-    ctaLabel: 'Kirim Laporan',
+      'Gabung bareng pengguna lain untuk coba versi beta, usul fitur baru, lapor bug, dan ngobrol santai soal hidup anak kos.',
+    href: SITE_INFO.discordUrl,
+    ctaLabel: 'Gabung Discord',
     external: true,
   },
   {
     id: 'email-langsung',
-    name: 'Email Pengembang',
+    name: 'Bantuan & Kontak',
     role: 'Kontak langsung',
     description:
-      'Untuk pertanyaan privasi, bantuan data, atau masukan pribadi di luar forum publik.',
+      'Untuk pertanyaan privasi, kendala aplikasi, atau bantuan pemulihan cadangan data.',
     href: `mailto:${SITE_INFO.contactEmail}`,
-    ctaLabel: `Kirim ke ${SITE_INFO.contactEmail}`,
+    ctaLabel: `Email ke ${SITE_INFO.contactEmail}`,
     external: false,
   },
 ];
