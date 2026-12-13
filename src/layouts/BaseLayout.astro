@@ -25,9 +25,8 @@ const ogImageUrl = new URL(meta.ogImage ?? SITE_INFO.defaultOgImage, SITE_INFO.s
     {meta.noIndex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonicalUrl} />
 
-    <link rel="icon" type="image/png" sizes="512x512" href="/allkos-icon-512.png" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/allkos-icon-512.png" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/images/allkos-icon.png" />
 
     <meta name="theme-color" content="#F1F1F1" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />

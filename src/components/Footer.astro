@@ -3,7 +3,7 @@ import { FOOTER_LEGAL_LINKS, FOOTER_PRODUCT_LINKS, SITE_INFO } from '@data/navig
 ---
 
 <footer class="border-t border-[var(--border-hairline)] bg-[var(--bg-surface)]">
-  <div class="mx-auto max-w-6xl px-5 py-14 sm:px-8">
+  <div class="container-wide py-12">
     <div class="grid gap-10 md:grid-cols-12">
       <div class="md:col-span-6">
         <a
@@ -11,19 +11,18 @@ import { FOOTER_LEGAL_LINKS, FOOTER_PRODUCT_LINKS, SITE_INFO } from '@data/navig
           class="inline-flex min-h-[44px] items-center gap-2.5 text-[var(--ink-primary)] no-underline"
         >
           <img
-            src="/allkos-icon-512.png"
+            src="/images/allkos-icon.png"
             alt=""
-            width="28"
-            height="28"
-            class="h-7 w-7 rounded-[7px] border border-[var(--border-hairline)]"
+            width="30"
+            height="30"
+            class="h-[30px] w-[30px] rounded-[8px]"
           />
           <span class="text-[17px] font-bold tracking-[-0.03em]">{SITE_INFO.fullName}</span>
         </a>
         <p class="mt-3 max-w-md text-[14px] leading-relaxed text-[var(--ink-secondary)]">
-          Pengelola kehidupan harian lokal-first untuk mahasiswa dan pekerja awal karier yang tinggal di kos.
-          Dibangun di atas Rust Core, SQLite WAL, dan enkripsi AES-256-GCM.
+          Teman harian anak kos untuk atur duit, lamaran kerja, kamar, dan tabungan langsung di HP kamu.
         </p>
-        <p class="mt-4 text-[14px] text-[var(--ink-secondary)]">
+        <p class="mt-3 text-[14px] text-[var(--ink-secondary)]">
           Kontak:{' '}
           <a
             href={`mailto:${SITE_INFO.contactEmail}`}
@@ -36,7 +35,7 @@ import { FOOTER_LEGAL_LINKS, FOOTER_PRODUCT_LINKS, SITE_INFO } from '@data/navig
 
       <div class="md:col-span-3">
         <p class="section-label">Produk</p>
-        <ul class="mt-4 space-y-2.5">
+        <ul class="mt-3.5 space-y-2">
           {
             FOOTER_PRODUCT_LINKS.map((item) => (
               <li>
@@ -53,8 +52,8 @@ import { FOOTER_LEGAL_LINKS, FOOTER_PRODUCT_LINKS, SITE_INFO } from '@data/navig
       </div>
 
       <div class="md:col-span-3">
-        <p class="section-label">Legal &amp; Privasi</p>
-        <ul class="mt-4 space-y-2.5">
+        <p class="section-label">Legal</p>
+        <ul class="mt-3.5 space-y-2">
           {
             FOOTER_LEGAL_LINKS.map((item) => (
               <li>
@@ -68,15 +67,12 @@ import { FOOTER_LEGAL_LINKS, FOOTER_PRODUCT_LINKS, SITE_INFO } from '@data/navig
             ))
           }
         </ul>
-        <p class="mt-4 text-[13px] leading-relaxed text-[var(--ink-secondary)]">
-          Data tersimpan lokal di perangkatmu. Tidak ada pelacakan server atau penjualan data.
-        </p>
       </div>
     </div>
 
-    <div class="mt-12 flex flex-col gap-3 border-t border-[var(--border-hairline)] pt-6 text-[13px] text-[var(--ink-secondary)] sm:flex-row sm:items-center sm:justify-between">
+    <div class="mt-10 flex flex-col gap-2 border-t border-[var(--border-hairline)] pt-5 text-[13px] text-[var(--ink-secondary)] sm:flex-row sm:items-center sm:justify-between">
       <p class="tabular-nums">&copy; 2026 {SITE_INFO.brandName}. Hak cipta dilindungi.</p>
-      <p>Native Android (Jetpack Compose) &amp; iOS (SwiftUI) dengan Rust Core.</p>
+      <p>Tersedia untuk Android &amp; iOS.</p>
     </div>
   </div>
 </footer>
