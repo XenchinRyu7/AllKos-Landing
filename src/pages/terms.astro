@@ -1,0 +1,113 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { SITE_INFO } from '@data/navigation';
+import type { SiteMeta } from '@domain/index';
+
+const meta: SiteMeta = {
+  title: 'Syarat dan Ketentuan | AllKos',
+  description:
+    'Syarat dan Ketentuan penggunaan aplikasi lokal-first AllKos (All for Anak Kos) di Android, iOS, serta situs resmi allkos.app.',
+  canonicalPath: '/terms',
+};
+---
+
+<BaseLayout meta={meta}>
+  <article class="mx-auto max-w-4xl px-5 py-16 sm:px-8 lg:py-20">
+    <header class="border-b border-[var(--border-hairline)] pb-8">
+      <p class="section-label">DOKUMEN LEGAL · SYARAT &amp; KETENTUAN</p>
+      <h1 class="mt-4 text-[32px] leading-[1.14] sm:text-[42px]">
+        Syarat dan Ketentuan Penggunaan
+      </h1>
+      <p class="tabular-nums mt-3 text-[14px] text-[var(--ink-secondary)]">
+        Berlaku efektif: 13 Desember 2026 · AllKos (All for Anak Kos)
+      </p>
+    </header>
+
+    <div class="mt-10 space-y-10 text-[15px] leading-[1.75] text-[var(--ink-secondary)]">
+      <section>
+        <h2 class="text-[21px]">1. Ruang Lingkup Layanan</h2>
+        <p class="mt-3">
+          AllKos adalah aplikasi pengelola kehidupan harian berbasis lokal-first untuk membantu pencatatan
+          keuangan harian, tagihan kos, pipeline lamaran kerja, target tabungan, pengingat stok kamar,
+          kebiasaan harian, dan catatan terenkripsi pada perangkat Android dan iOS. Dengan memasang atau
+          menggunakan AllKos, kamu menyetujui Syarat dan Ketentuan ini.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-[21px]">2. Kepemilikan dan Tanggung Jawab Data</h2>
+        <p class="mt-3">
+          Seluruh data yang kamu catat di AllKos sepenuhnya merupakan milikmu dan tersimpan di perangkatmu
+          sendiri. Karena AllKos tidak menyimpan salinan data pengguna di server kami:
+        </p>
+        <ul class="mt-3 space-y-2 pl-5 list-disc">
+          <li>
+            Kamu bertanggung jawab menjaga keamanan fisik perangkat, kunci layar, serta mengaktifkan cadangan
+            opsional (Google Drive <code>appDataFolder</code> / iCloud) atau ekspor berkala agar data tidak
+            hilang apabila perangkat rusak, hilang, atau direset.
+          </li>
+          <li>
+            Pengembang AllKos tidak dapat memulihkan data lokal yang terhapus apabila kamu tidak memiliki
+            cadangan aktif atau file ekspor pribadi.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-[21px]">3. Bukan Layanan Keuangan atau Nasihat Hukum</h2>
+        <p class="mt-3">
+          Perhitungan batas aman pengeluaran harian (safe-to-spend), laporan 6 bulan, Split Bill (Patungan),
+          dan target celengan di AllKos disediakan sebagai alat bantu pencatatan pribadi. AllKos bukan lembaga
+          keuangan, tidak terhubung dengan rekening bank atau dompet digital, dan tidak memberikan nasihat
+          keuangan, perpajakan, ataupun hukum.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-[21px]">4. Penggunaan yang Wajar</h2>
+        <p class="mt-3">
+          Kamu setuju menggunakan aplikasi AllKos dan situs ini secara sah sesuai hukum yang berlaku, serta
+          tidak mendistribusikan ulang salinan aplikasi yang telah dimodifikasi dengan mengatasnamakan AllKos.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-[21px]">5. Layanan Pihak Ketiga Opsional</h2>
+        <p class="mt-3">
+          Apabila kamu mengaktifkan fitur cadangan otomatis ke Google Drive atau iCloud, penggunaan layanan
+          penyimpanan tersebut juga tunduk pada syarat layanan masing-masing penyedia (Google atau Apple).
+          AllKos tidak bertanggung jawab atas gangguan layanan atau kuota penyimpanan pada akun pihak ketiga
+          tersebut.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-[21px]">6. Batasan Tanggung Jawab</h2>
+        <p class="mt-3">
+          AllKos disediakan sebagaimana adanya ("as is"). Kami berupaya menjaga kestabilan aplikasi, akurasi
+          perhitungan Rust Core, serta keamanan enkripsi lokal, namun pengembang tidak bertanggung jawab atas
+          kerugian tidak langsung yang timbul akibat kehilangan perangkat, kelalaian pencadangan data, atau
+          keputusan finansial yang diambil berdasarkan catatan pengguna.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-[21px]">7. Perubahan Ketentuan &amp; Kontak</h2>
+        <p class="mt-3">
+          Syarat dan Ketentuan ini dapat diperbarui sewaktu-waktu seiring penambahan fitur baru. Versi terbaru
+          akan selalu tersedia di halaman ini. Untuk pertanyaan terkait ketentuan penggunaan, hubungi
+          <a
+            href={`mailto:${SITE_INFO.contactEmail}`}
+            class="font-medium text-[var(--blue-link)] underline underline-offset-4"
+          >
+            {SITE_INFO.contactEmail}
+          </a>
+          atau tinjau juga
+          <a href="/privacy" class="font-medium text-[var(--blue-link)] underline underline-offset-4">
+            Kebijakan Privasi AllKos
+          </a>.
+        </p>
+      </section>
+    </div>
+  </article>
+</BaseLayout>
