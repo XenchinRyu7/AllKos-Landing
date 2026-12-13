@@ -15,7 +15,7 @@ export const PRIMARY_NAV: readonly NavItem[] = [
   { label: 'Fitur', href: '/#fitur' },
   { label: 'Tentang', href: '/about' },
   { label: 'Komunitas', href: '/community' },
-  { label: 'FAQ', href: '/#faq' },
+  { label: 'FAQ', href: '/faq' },
 ];
 
 export const FOOTER_PRODUCT_LINKS: readonly NavItem[] = [
@@ -23,6 +23,7 @@ export const FOOTER_PRODUCT_LINKS: readonly NavItem[] = [
   { label: '6 Fitur Utama', href: '/#fitur' },
   { label: 'Tentang AllKos', href: '/about' },
   { label: 'Komunitas & Rilis', href: '/community' },
+  { label: 'FAQ', href: '/faq' },
 ];
 
 export const FOOTER_LEGAL_LINKS: readonly NavItem[] = [

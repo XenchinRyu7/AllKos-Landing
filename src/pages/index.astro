@@ -4,7 +4,6 @@ import AmbientAura from '@components/AmbientAura.astro';
 import PhoneMockup from '@components/PhoneMockup.astro';
 import FeatureBento from '@components/FeatureBento.astro';
 import { FEATURE_MODULES, PRIVACY_BENEFITS } from '@data/modules';
-import { FAQ_ITEMS } from '@data/faq';
 import { SITE_INFO } from '@data/navigation';
 import type { SiteMeta } from '@domain/index';
 
@@ -130,54 +129,8 @@ const softwareAppJsonLd = {
     </div>
   </section>
 
-  <!-- Concise FAQ -->
-  <section id="faq" class="container-wide py-16">
-    <div class="grid gap-10 lg:grid-cols-12">
-      <div class="lg:col-span-4">
-        <p class="section-label">PERTANYAAN UMUM</p>
-        <h2 class="mt-2.5 text-[26px] sm:text-[32px]">
-          Yang sering ditanyakan.
-        </h2>
-        <p class="mt-3 text-[14px] leading-relaxed text-[var(--ink-secondary)]">
-          Detail lengkap soal privasi ada di{' '}
-          <a href="/privacy" class="font-medium text-[var(--blue-link)] underline underline-offset-4">
-            Kebijakan Privasi
-          </a>{' '}
-          atau hubungi{' '}
-          <a
-            href={`mailto:${SITE_INFO.contactEmail}`}
-            class="font-medium text-[var(--blue-link)] underline underline-offset-4"
-          >
-            {SITE_INFO.contactEmail}
-          </a>.
-        </p>
-      </div>
-
-      <div class="divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)] lg:col-span-8">
-        {
-          FAQ_ITEMS.map((item) => (
-            <details class="group py-4">
-              <summary class="flex min-h-[44px] list-none items-center justify-between gap-4 text-left text-[15.5px] font-semibold text-[var(--ink-primary)] marker:hidden">
-                <span>{item.question}</span>
-                <span
-                  class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[6px] border border-[var(--border-hairline)] text-[16px] font-medium text-[var(--ink-secondary)] transition-transform group-open:rotate-45"
-                  aria-hidden="true"
-                >
-                  +
-                </span>
-              </summary>
-              <p class="mt-2.5 pr-8 text-[14px] leading-relaxed text-[var(--ink-secondary)]">
-                {item.answer}
-              </p>
-            </details>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
   <!-- Focused Download CTA -->
-  <section id="unduh" class="container-wide pb-16 pt-4">
+  <section id="unduh" class="container-wide py-16">
     <div class="hairline-card relative overflow-hidden rounded-[22px] p-7 sm:p-10 lg:p-12">
       <AmbientAura />
       <div class="relative grid items-center gap-8 lg:grid-cols-12">
