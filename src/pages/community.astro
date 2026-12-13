@@ -1,0 +1,133 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { CHANGELOG_ENTRIES, COMMUNITY_CHANNELS, PUBLIC_ROADMAP } from '@data/community';
+import type { SiteMeta } from '@domain/index';
+
+const meta: SiteMeta = {
+  title: 'Komunitas & Catatan Rilis | AllKos',
+  description:
+    'Saluran diskusi komunitas AllKos, peta jalan pengembangan terbuka, pelaporan bug, dan catatan rilis terbaru untuk Android dan iOS.',
+  canonicalPath: '/community',
+};
+---
+
+<BaseLayout meta={meta}>
+  <section class="border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]">
+    <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-20">
+      <div class="max-w-3xl">
+        <p class="section-label">KOMUNITAS ALLKOS</p>
+        <h1 class="mt-4 text-[34px] leading-[1.12] sm:text-[44px]">
+          Ruang diskusi terbuka, peta jalan, dan catatan rilis.
+        </h1>
+        <p class="mt-4 text-[16px] leading-relaxed text-[var(--ink-secondary)]">
+          Masukan dari pengguna harian adalah panduan utama pengembangan AllKos. Kamu bisa mengusulkan fitur,
+          melaporkan kendala perangkat, atau mengikuti perubahan dari setiap versi langsung di sini.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Community Channels -->
+  <section class="mx-auto max-w-6xl px-5 py-16 sm:px-8">
+    <p class="section-label">SALURAN KOMUNIKASI</p>
+    <h2 class="mt-3 text-[26px] sm:text-[30px]">Pilih jalur yang paling pas untuk masukanmu.</h2>
+
+    <div class="mt-8 grid gap-4 md:grid-cols-3">
+      {
+        COMMUNITY_CHANNELS.map((channel) => (
+          <article class="hairline-card flex flex-col justify-between rounded-[16px] p-6">
+            <div>
+              <p class="section-label">{channel.role}</p>
+              <h3 class="mt-2.5 text-[20px]">{channel.name}</h3>
+              <p class="mt-2.5 text-[14px] leading-relaxed text-[var(--ink-secondary)]">
+                {channel.description}
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-[var(--border-hairline)]">
+              <a
+                href={channel.href}
+                target={channel.external ? '_blank' : undefined}
+                rel={channel.external ? 'noopener noreferrer' : undefined}
+                class="btn-secondary w-full text-[13.5px]"
+              >
+                {channel.ctaLabel}
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Public Roadmap -->
+  <section id="roadmap" class="border-t border-[var(--border-hairline)] bg-[var(--bg-surface)]">
+    <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-20">
+      <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+          <p class="section-label">PETA JALAN TERBUKA</p>
+          <h2 class="mt-3 text-[26px] sm:text-[30px]">Fokus pengerjaan saat ini.</h2>
+          <p class="mt-3 text-[14.5px] leading-relaxed text-[var(--ink-secondary)]">
+            Prioritas pengembangan ditentukan berdasarkan stabilitas data lokal, kenyamanan pemakaian harian,
+            dan masukan paling sering dari pengguna beta.
+          </p>
+        </div>
+
+        <div class="space-y-3 lg:col-span-8">
+          {
+            PUBLIC_ROADMAP.map((item) => (
+              <article class="rounded-[14px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="text-[17px]">{item.title}</h3>
+                  <span class="rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1 text-[12px] font-semibold text-[var(--blue-link)]">
+                    {item.status}
+                  </span>
+                </div>
+                <p class="mt-2 text-[14px] leading-relaxed text-[var(--ink-secondary)]">
+                  {item.detail}
+                </p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Release Changelog -->
+  <section id="changelog" class="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-20">
+    <div class="max-w-2xl">
+      <p class="section-label">CATATAN RILIS</p>
+      <h2 class="mt-3 text-[26px] sm:text-[30px]">Riwayat perubahan versi AllKos.</h2>
+    </div>
+
+    <div class="mt-8 space-y-5">
+      {
+        CHANGELOG_ENTRIES.map((entry) => (
+          <article class="hairline-card rounded-[16px] p-6 sm:p-8">
+            <div class="flex flex-wrap items-baseline justify-between gap-3 border-b border-[var(--border-hairline)] pb-4">
+              <div class="flex flex-wrap items-baseline gap-3">
+                <h3 class="tabular-nums text-[20px]">{entry.version}</h3>
+                <span class="section-label">{entry.channel}</span>
+              </div>
+              <time class="tabular-nums text-[13px] font-medium text-[var(--ink-secondary)]">
+                {entry.date}
+              </time>
+            </div>
+            <p class="mt-4 text-[16px] font-semibold text-[var(--ink-primary)]">{entry.title}</p>
+            <ul class="mt-3 space-y-2 text-[14.5px] leading-relaxed text-[var(--ink-secondary)]">
+              {entry.items.map((point) => (
+                <li class="flex items-start gap-2.5">
+                  <span
+                    class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--blue-primary)]"
+                    aria-hidden="true"
+                  />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>
