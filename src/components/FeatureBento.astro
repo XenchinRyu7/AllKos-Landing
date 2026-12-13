@@ -1,0 +1,130 @@
+---
+import type { FeatureModule } from '@domain/index';
+
+interface Props {
+  modules: readonly FeatureModule[];
+}
+
+const { modules } = Astro.props;
+const featuredModule = modules.find((m) => m.span === 'featured');
+const wideModule = modules.find((m) => m.span === 'wide');
+const standardModules = modules.filter((m) => m.span === 'standard');
+const careerStages = ['Saved', 'Applied', 'Tes', 'Interview', 'Offer'] as const;
+---
+
+<div class="space-y-4">
+  <div class="grid gap-4 lg:grid-cols-12">
+    {
+      featuredModule && (
+        <article class="hairline-card flex flex-col justify-between rounded-[18px] p-6 sm:p-8 lg:col-span-7">
+          <div>
+            <div class="flex items-center justify-between gap-4">
+              <span class="section-label">{featuredModule.label}</span>
+              <span class="tabular-nums text-[12px] font-semibold text-[var(--ink-secondary)]">
+                {featuredModule.index} / 06
+              </span>
+            </div>
+            <h3 class="mt-3 text-[24px] sm:text-[28px]">{featuredModule.title}</h3>
+            <p class="mt-3 text-[15px] leading-relaxed text-[var(--ink-secondary)]">
+              {featuredModule.summary}
+            </p>
+          </div>
+
+          <div class="mt-6 rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-surface-subtle)] p-4 sm:p-5">
+            <ul class="space-y-2.5 text-[14px] text-[var(--ink-primary)]">
+              {featuredModule.highlights.map((item) => (
+                <li class="flex items-start gap-2.5">
+                  <span
+                    class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--blue-primary)]"
+                    aria-hidden="true"
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+            <p class="mt-4 border-t border-[var(--border-hairline)] pt-3 text-[12px] text-[var(--ink-secondary)]">
+              {featuredModule.metricNote}
+            </p>
+          </div>
+        </article>
+      )
+    }
+
+    {
+      wideModule && (
+        <article class="hairline-card flex flex-col justify-between rounded-[18px] p-6 sm:p-8 lg:col-span-5">
+          <div>
+            <div class="flex items-center justify-between gap-4">
+              <span class="section-label">{wideModule.label}</span>
+              <span class="tabular-nums text-[12px] font-semibold text-[var(--ink-secondary)]">
+                {wideModule.index} / 06
+              </span>
+            </div>
+            <h3 class="mt-3 text-[22px] sm:text-[24px]">{wideModule.title}</h3>
+            <p class="mt-3 text-[15px] leading-relaxed text-[var(--ink-secondary)]">
+              {wideModule.summary}
+            </p>
+
+            <div class="mt-5 flex flex-wrap gap-1.5" aria-label="Tahapan pipeline lamaran kerja">
+              {careerStages.map((stage, idx) => (
+                <span class="inline-flex items-center rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-surface-subtle)] px-2.5 py-1 text-[12px] font-medium text-[var(--ink-primary)]">
+                  <span class="tabular-nums mr-1.5 text-[var(--blue-link)]">{idx + 1}.</span>
+                  {stage}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div class="mt-6 border-t border-[var(--border-hairline)] pt-5">
+            <ul class="space-y-2 text-[14px] text-[var(--ink-primary)]">
+              {wideModule.highlights.map((item) => (
+                <li class="flex items-start gap-2.5">
+                  <span
+                    class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--blue-primary)]"
+                    aria-hidden="true"
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      )
+    }
+  </div>
+
+  <div class="grid gap-4 md:grid-cols-2">
+    {
+      standardModules.map((mod) => (
+        <article class="hairline-card flex flex-col justify-between rounded-[16px] p-6">
+          <div>
+            <div class="flex items-center justify-between gap-4">
+              <span class="section-label">{mod.label}</span>
+              <span class="tabular-nums text-[12px] font-semibold text-[var(--ink-secondary)]">
+                {mod.index} / 06
+              </span>
+            </div>
+            <h3 class="mt-3 text-[20px]">{mod.title}</h3>
+            <p class="mt-2.5 text-[14px] leading-relaxed text-[var(--ink-secondary)]">
+              {mod.summary}
+            </p>
+          </div>
+
+          <div class="mt-5 border-t border-[var(--border-hairline)] pt-4">
+            <ul class="space-y-2 text-[13.5px] text-[var(--ink-primary)]">
+              {mod.highlights.map((item) => (
+                <li class="flex items-start gap-2.5">
+                  <span
+                    class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--blue-primary)]"
+                    aria-hidden="true"
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</div>
