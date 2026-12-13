@@ -43,10 +43,12 @@ export default function AllKosWaitlist() {
     setIsPending(true);
     setFallbackHref(null);
 
+    const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY;
     const controller = new AbortController();
     const timeoutId = window.setTimeout(() => controller.abort(), 10000);
 
     try {
+      if (!accessKey) throw new Error("PUBLIC_WEB3FORMS_KEY is not configured");
       const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         signal: controller.signal,
@@ -55,7 +57,7 @@ export default function AllKosWaitlist() {
           Accept: "application/json",
         },
         body: JSON.stringify({
-          access_key: "995a92b6-ff56-432a-8d2a-1f6e3291aa90",
+          access_key: accessKey,
           subject: `[AllKos Waitlist Play Store] ${cleaned}`,
           from_name: "AllKos Waitlist",
           email: cleaned,
