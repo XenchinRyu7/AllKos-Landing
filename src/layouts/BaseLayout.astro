@@ -1,0 +1,139 @@
+---
+import '@styles/global.css';
+import type { SiteMeta } from '@domain/index';
+import { SITE_INFO } from '@data/navigation';
+import Navbar from '@components/Navbar.astro';
+import Footer from '@components/Footer.astro';
+
+interface Props {
+  meta: SiteMeta;
+  jsonLd?: Record<string, unknown>;
+}
+
+const { meta, jsonLd } = Astro.props;
+const canonicalUrl = new URL(meta.canonicalPath, SITE_INFO.siteUrl).toString();
+const ogImageUrl = new URL(meta.ogImage ?? SITE_INFO.defaultOgImage, SITE_INFO.siteUrl).toString();
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{meta.title}</title>
+    <meta name="description" content={meta.description} />
+    {meta.noIndex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonicalUrl} />
+
+    <link rel="icon" type="image/png" sizes="512x512" href="/allkos-icon-512.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/allkos-icon-512.png" />
+
+    <meta name="theme-color" content="#F1F1F1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:site_name" content={SITE_INFO.brandName} />
+    <meta property="og:title" content={meta.title} />
+    <meta property="og:description" content={meta.description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={meta.title} />
+    <meta name="twitter:description" content={meta.description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+
+    <script is:inline>
+      (function () {
+        try {
+          var stored = localStorage.getItem('allkos-theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = stored === 'dark' || (!stored && prefersDark);
+          document.documentElement.classList.toggle('dark', isDark);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <a href="#main-content" class="skip-link">Langsung ke isi utama</a>
+    <Navbar />
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        var toggleButtons = document.querySelectorAll('[data-theme-toggle]');
+
+        function syncToggleState() {
+          var isDark = root.classList.contains('dark');
+          toggleButtons.forEach(function (btn) {
+            btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+            btn.setAttribute(
+              'aria-label',
+              isDark ? 'Ganti ke tema terang' : 'Ganti ke tema gelap'
+            );
+          });
+        }
+
+        syncToggleState();
+
+        toggleButtons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var nextDark = !root.classList.contains('dark');
+            root.classList.toggle('dark', nextDark);
+            try {
+              localStorage.setItem('allkos-theme', nextDark ? 'dark' : 'light');
+            } catch (e) {}
+            syncToggleState();
+          });
+        });
+
+        var menuBtn = document.getElementById('mobile-menu-button');
+        var mobileNav = document.getElementById('mobile-nav');
+        if (menuBtn && mobileNav) {
+          var openIcon = menuBtn.querySelector('[data-menu-open]');
+          var closeIcon = menuBtn.querySelector('[data-menu-close]');
+
+          function setMenuOpen(open) {
+            menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            menuBtn.setAttribute(
+              'aria-label',
+              open ? 'Tutup menu navigasi' : 'Buka menu navigasi'
+            );
+            mobileNav.hidden = !open;
+            if (openIcon && closeIcon) {
+              openIcon.classList.toggle('hidden', open);
+              closeIcon.classList.toggle('hidden', !open);
+            }
+          }
+
+          menuBtn.addEventListener('click', function () {
+            setMenuOpen(mobileNav.hidden);
+          });
+
+          mobileNav.querySelectorAll('[data-mobile-nav-link]').forEach(function (link) {
+            link.addEventListener('click', function () {
+              setMenuOpen(false);
+            });
+          });
+
+          document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && !mobileNav.hidden) {
+              setMenuOpen(false);
+              menuBtn.focus();
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
