@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
-import AmbientAura from '@components/AmbientAura.astro';
 import PhoneMockup from '@components/PhoneMockup.astro';
 import FeatureBento from '@components/FeatureBento.astro';
 import { FEATURE_MODULES, PRIVACY_BENEFITS } from '@data/modules';
@@ -41,7 +40,6 @@ const softwareAppJsonLd = {
 <BaseLayout meta={meta} jsonLd={softwareAppJsonLd}>
   <!-- Hero Section (cleanly above the fold on 1280x800) -->
   <section class="relative overflow-hidden border-b border-[var(--border-hairline)]">
-    <AmbientAura />
     <div class="container-wide relative py-10 sm:py-12 lg:py-14">
       <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
         <div class="lg:col-span-7">
@@ -132,7 +130,6 @@ const softwareAppJsonLd = {
   <!-- Focused Download CTA -->
   <section id="unduh" class="container-wide py-16">
     <div class="hairline-card relative overflow-hidden rounded-[22px] p-7 sm:p-10 lg:p-12">
-      <AmbientAura />
       <div class="relative grid items-center gap-8 lg:grid-cols-12">
         <div class="lg:col-span-6">
           <p class="section-label">UNDUH ALLKOS</p>
