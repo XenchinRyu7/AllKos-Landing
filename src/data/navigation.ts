@@ -6,7 +6,7 @@ export const SITE_INFO = {
   siteUrl: 'https://allkos.saefulrohman.dev',
   contactEmail: 'allkos@saefulrohman.dev',
   discordUrl: 'https://discord.gg/YPtnKZwN7D',
-  defaultOgImage: '/og-cover.png',
+  defaultOgImage: '/og-cover-v2.png',
 } as const;
 
 export const PRIMARY_NAV: readonly NavItem[] = [
