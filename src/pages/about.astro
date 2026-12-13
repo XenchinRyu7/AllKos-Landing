@@ -4,72 +4,58 @@ import { SITE_INFO } from '@data/navigation';
 import type { SiteMeta } from '@domain/index';
 
 const meta: SiteMeta = {
-  title: 'Tentang AllKos | Cerita & Prinsip Produk',
+  title: 'Tentang AllKos | Cerita di Balik Aplikasi',
   description:
-    'Kenapa AllKos dibuat untuk membantu mahasiswa dan pekerja awal karier mengatur hidup di kos secara lebih rapi dan pribadi.',
+    'Cerita santai kenapa AllKos dibuat untuk bantu anak kos ngatur duit harian, lamaran kerja, dan urusan kamar.',
   canonicalPath: '/about',
 };
 
 const principles = [
   {
     number: '01',
-    title: 'Data milikmu sendiri',
-    body: 'Catatan pengeluaran, gaji pertama, dan daftar lamaran kerja adalah urusan pribadi. Semua catatan disimpan langsung di HP kamu tanpa perlu dikirim ke server lain.',
+    title: 'Catatanmu tetap milikmu',
+    body: 'Uang jajan, gaji pertama, sampai daftar lamaran kerja itu urusan pribadi. Semuanya disimpan langsung di HP kamu, gak ada server yang ngintip.',
   },
   {
     number: '02',
-    title: 'Cepat dibuka kapan saja',
-    body: 'Mencatat jajan di kasir warung atau mengecek jadwal wawancara di kereta harus langsung kebuka tanpa menunggu loading atau sinyal.',
+    title: 'Buka langsung pakai, gak pakai lama',
+    body: 'Lagi di kasir warung atau nunggu kereta buat interview, tinggal buka dan catat. Gak perlu nunggu loading atau cari sinyal dulu.',
   },
   {
     number: '03',
-    title: 'Satu tempat untuk urusan harian kos',
-    body: 'Tagihan kos memengaruhi batas jajan harian. Stok token listrik dan jadwal servis motor memengaruhi pengeluaran minggu ini. Semua dirangkai dalam satu aplikasi.',
+    title: 'Semua urusan kos nyambung di satu tempat',
+    body: 'Bayar sewa kos langsung ngaruh ke jatah jajan harian. Stok kamar, celengan, dan jadwal lamaran semua ketemu di satu aplikasi yang rapi.',
   },
   {
     number: '04',
-    title: 'Bebas ekspor kapan pun kamu mau',
-    body: 'Catatanmu tidak pernah dikunci. Kamu bisa menyalin atau mengekspor data kapan saja tanpa syarat tambahan.',
+    title: 'Gak pernah ngunci data kamu',
+    body: 'Kapan pun mau pindah HP atau simpan salinan, kamu bisa ekspor data atau backup ke Google Drive pribadimu sendiri.',
   },
 ] as const;
 ---
 
-<BaseLayout meta={meta}>
-  <section class="border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]">
-    <div class="container-wide py-16 lg:py-20">
-      <p class="section-label">TENTANG ALLKOS</p>
-      <h1 class="mt-4 max-w-3xl text-[34px] leading-[1.12] sm:text-[44px]">
-        Dibuat dari kebutuhan sehari-hari hidup di kos.
-      </h1>
-      <p class="mt-5 max-w-3xl text-[16px] leading-relaxed text-[var(--ink-secondary)] sm:text-[17px]">
-        AllKos lahir dari masalah sederhana: menjelang akhir bulan, sering kali kita bingung berapa uang yang
-        benar-benar aman dipakai hari ini setelah dipotong sewa kos, listrik, dan kebutuhan rutin. Di saat
-        bersamaan, lamaran kerja tersebar di banyak tempat, token listrik lupa dicek, dan catatan penting
-        tercecer di chat ke diri sendiri.
-      </p>
-      <p class="mt-4 max-w-3xl text-[16px] leading-relaxed text-[var(--ink-secondary)]">
-        AllKos dibuat secara independen agar anak kos punya satu aplikasi yang ringan, rapi, dan menghormati
-        privasi pemilik HP.
-      </p>
-    </div>
-  </section>
-
-  <!-- Product Principles -->
-  <section class="container-wide py-16 lg:py-20">
+<BaseLayout
+  meta={meta}
+  heroTag="Tentang AllKos"
+  heroTitle="Dibuat dari keresahan harian anak kos."
+  heroSubtitle="Menjelang akhir bulan sering bingung sisa uang aman jajan berapa, lamaran kerja tercecer di mana-mana, dan token listrik baru sadar pas udah bunyi. AllKos dibuat biar semua itu beres dari satu tempat."
+  heroPhoto="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2200&q=80"
+>
+  <section class="mx-auto max-w-[1120px] px-5 py-16 sm:px-8 sm:py-24">
     <div class="max-w-2xl">
-      <p class="section-label">PRINSIP ALLKOS</p>
-      <h2 class="mt-3 text-[26px] sm:text-[32px]">
-        Empat pegangan yang menjaga AllKos tetap simpel.
+      <p class="text-[13px] font-medium text-[#6ba8ff]">Kenapa kami bangun seperti ini</p>
+      <h2 class="mt-3 text-[28px] font-medium leading-[1.12] tracking-[-0.03em] text-white sm:text-[40px]">
+        Empat pegangan yang bikin AllKos tetap simpel dan enak dipakai.
       </h2>
     </div>
 
-    <div class="mt-10 grid gap-5 md:grid-cols-2">
+    <div class="mt-12 grid gap-5 md:grid-cols-2">
       {
         principles.map((item) => (
-          <article class="hairline-card rounded-[16px] p-6">
-            <span class="tabular-nums section-label">{item.number}</span>
-            <h3 class="mt-2.5 text-[19px]">{item.title}</h3>
-            <p class="mt-2.5 text-[14.5px] leading-relaxed text-[var(--ink-secondary)]">
+          <article class="rounded-[22px] border border-white/10 bg-[#111318]/90 p-7 transition-colors hover:border-white/20">
+            <span class="tabular-nums text-[13px] font-semibold text-[#6ba8ff]">{item.number}</span>
+            <h3 class="mt-3 text-[20px] font-medium tracking-[-0.02em] text-white">{item.title}</h3>
+            <p class="mt-3 text-[15px] leading-relaxed text-white/65">
               {item.body}
             </p>
           </article>
@@ -77,19 +63,29 @@ const principles = [
       }
     </div>
 
-    <div class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-hairline)] pt-8">
-      <p class="text-[14.5px] text-[var(--ink-secondary)]">
-        Punya masukan atau ingin membaca soal privasi dan rilis terbaru?
-      </p>
+    <div class="mt-16 rounded-[24px] border border-white/10 bg-[#111318] p-8 sm:p-10 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+      <div class="max-w-xl">
+        <h3 class="text-[22px] font-medium tracking-[-0.02em] text-white">
+          Mau cobain AllKos lebih awal?
+        </h3>
+        <p class="mt-2 text-[15px] text-white/65">
+          Ikut daftar waitlist akses awal di Google Play atau ngobrol langsung bareng kami di Discord.
+        </p>
+      </div>
       <div class="flex flex-wrap gap-3">
-        <a href="/privacy" class="btn-secondary text-[14px]">
-          Baca Kebijakan Privasi
+        <a
+          href="/waitlist"
+          class="inline-flex min-h-[44px] items-center justify-center rounded-full bg-white px-6 text-[14px] font-semibold text-[#0a0a0b] transition-colors hover:bg-white/90"
+        >
+          Gabung Waitlist
         </a>
-        <a href="/community" class="btn-secondary text-[14px]">
-          Buka Komunitas
-        </a>
-        <a href={`mailto:${SITE_INFO.contactEmail}`} class="btn-primary text-[14px]">
-          Hubungi Pengembang
+        <a
+          href={SITE_INFO.discordUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-[44px] items-center justify-center rounded-full border border-white/15 bg-white/[0.05] px-5 text-[14px] font-medium text-white transition-colors hover:border-white/30 hover:bg-white/10"
+        >
+          Masuk Discord
         </a>
       </div>
     </div>

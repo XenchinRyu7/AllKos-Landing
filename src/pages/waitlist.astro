@@ -1,0 +1,56 @@
+---
+import '@fontsource-variable/plus-jakarta-sans';
+import '@styles/global.css';
+import AllKosWaitlist from '@components/waitlist/AllKosWaitlist';
+import { SITE_INFO } from '@data/navigation';
+
+const canonicalUrl = new URL('/waitlist', SITE_INFO.siteUrl).toString();
+const ogImageUrl = new URL(SITE_INFO.defaultOgImage, SITE_INFO.siteUrl).toString();
+---
+
+<!doctype html>
+<html lang="id" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gabung Waitlist Closed Beta | AllKos</title>
+    <meta
+      name="description"
+      content="Daftarkan email Google Play (Gmail) kamu untuk ikut akses awal AllKos di Play Store."
+    />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/images/allkos-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cal+Sans&display=swap"
+      rel="stylesheet"
+    />
+    <meta name="theme-color" content="#111827" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:site_name" content={SITE_INFO.brandName} />
+    <meta property="og:title" content="Gabung Waitlist | AllKos" />
+    <meta
+      property="og:description"
+      content="Masukkan email Gmail kamu untuk dapat undangan akses awal AllKos di Google Play Store."
+    />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Gabung Waitlist | AllKos" />
+    <meta
+      name="twitter:description"
+      content="Masukkan email Gmail kamu untuk dapat undangan akses awal AllKos di Google Play Store."
+    />
+    <meta name="twitter:image" content={ogImageUrl} />
+  </head>
+  <body style="margin:0;background:#05070b;color:#f1f5f9;">
+    <AllKosWaitlist client:load />
+  </body>
+</html>

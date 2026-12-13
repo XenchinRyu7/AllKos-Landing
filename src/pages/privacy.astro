@@ -11,21 +11,17 @@ const meta: SiteMeta = {
 };
 ---
 
-<BaseLayout meta={meta}>
-  <article class="container-wide py-16 lg:py-20">
-    <header class="border-b border-[var(--border-hairline)] pb-8">
-      <p class="section-label">DOKUMEN LEGAL · KEBIJAKAN PRIVASI</p>
-      <h1 class="mt-4 text-[32px] leading-[1.14] sm:text-[42px]">
-        Kebijakan Privasi AllKos
-      </h1>
-      <p class="tabular-nums mt-3 text-[14px] text-[var(--ink-secondary)]">
-        Berlaku efektif: 13 Desember 2026 · Berlaku untuk aplikasi Android, iOS, dan situs allkos.saefulrohman.dev
-      </p>
-    </header>
-
+<BaseLayout
+  meta={meta}
+  heroTag="Kebijakan Privasi · 13 Desember 2026"
+  heroTitle="Privasi kamu nomor satu."
+  heroSubtitle="Semua catatan disimpan lokal di HP kamu, tanpa server pelacakan dan tanpa iklan. Cadangan ke Google Drive hanya jalan kalau kamu sendiri yang aktifkan."
+  heroPhoto="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=2200&q=80"
+>
+  <article class="mx-auto max-w-[920px] px-5 py-14 sm:px-8 sm:py-20">
     <!-- Summary Callout -->
-    <section class="mt-8 rounded-[16px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6">
-      <p class="section-label">RINGKASAN SINGKAT</p>
+    <section class="rounded-[22px] border border-white/10 bg-[#111318] p-7">
+      <p class="text-[12.5px] font-semibold text-[#6ba8ff]">Ringkasan singkat</p>
       <ul class="mt-3 space-y-2 text-[14.5px] leading-relaxed text-[var(--ink-primary)]">
         <li class="flex items-start gap-2.5">
           <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--blue-primary)]" aria-hidden="true" />

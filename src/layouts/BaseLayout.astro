@@ -8,15 +8,26 @@ import Footer from '@components/Footer.astro';
 interface Props {
   meta: SiteMeta;
   jsonLd?: Record<string, unknown>;
+  heroTag?: string;
+  heroTitle?: string;
+  heroSubtitle?: string;
+  heroPhoto?: string;
 }
 
-const { meta, jsonLd } = Astro.props;
+const {
+  meta,
+  jsonLd,
+  heroTag,
+  heroTitle,
+  heroSubtitle,
+  heroPhoto = 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=2200&q=80',
+} = Astro.props;
 const canonicalUrl = new URL(meta.canonicalPath, SITE_INFO.siteUrl).toString();
 const ogImageUrl = new URL(meta.ogImage ?? SITE_INFO.defaultOgImage, SITE_INFO.siteUrl).toString();
 ---
 
 <!doctype html>
-<html lang="id">
+<html lang="id" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -28,8 +39,7 @@ const ogImageUrl = new URL(meta.ogImage ?? SITE_INFO.defaultOgImage, SITE_INFO.s
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/images/allkos-icon.png" />
 
-    <meta name="theme-color" content="#F1F1F1" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#0a0a0b" />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="id_ID" />
@@ -47,91 +57,93 @@ const ogImageUrl = new URL(meta.ogImage ?? SITE_INFO.defaultOgImage, SITE_INFO.s
     <meta name="twitter:image" content={ogImageUrl} />
 
     {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
-
-    <script is:inline>
-      (function () {
-        try {
-          var stored = localStorage.getItem('allkos-theme');
-          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          var isDark = stored === 'dark' || (!stored && prefersDark);
-          document.documentElement.classList.toggle('dark', isDark);
-        } catch (e) {}
-      })();
-    </script>
   </head>
-  <body class="flex min-h-screen flex-col">
+  <body id="top" class="flex min-h-screen flex-col bg-[#0a0a0b] text-[#f5f5f7]">
     <a href="#main-content" class="skip-link">Langsung ke isi utama</a>
     <Navbar />
     <main id="main-content" class="flex-1">
+      {heroTitle ? (
+        <section class="p-3">
+          <div class="relative overflow-hidden rounded-[28px] bg-[#12141a] px-6 pt-32 pb-16 sm:px-12 sm:pt-40 sm:pb-24">
+            <img
+              src={heroPhoto}
+              alt=""
+              width="2200"
+              height="1200"
+              fetchpriority="high"
+              class="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-55"
+            />
+            <div
+              class="pointer-events-none absolute inset-0"
+              aria-hidden="true"
+              style="background: radial-gradient(60% 55% at 50% 25%, rgba(107,168,255,0.22), transparent 72%), linear-gradient(180deg, rgba(10,10,11,0.52) 0%, rgba(10,10,11,0.38) 45%, #0a0a0b 100%);"
+            ></div>
+            <div class="relative z-10 mx-auto max-w-[920px] text-center">
+              {heroTag && (
+                <p class="inline-flex items-center rounded-full border border-white/15 bg-black/35 px-4 py-1.5 text-[13px] font-medium text-[#8fc0ff] backdrop-blur-md">
+                  {heroTag}
+                </p>
+              )}
+              <h1 class="mt-5 text-[36px] font-medium leading-[1.06] tracking-[-0.04em] text-white sm:text-[56px]">
+                {heroTitle}
+              </h1>
+              {heroSubtitle && (
+                <p class="mx-auto mt-5 max-w-2xl text-[15.5px] leading-relaxed text-white/80 sm:text-[17.5px]">
+                  {heroSubtitle}
+                </p>
+              )}
+            </div>
+          </div>
+        </section>
+      ) : (
+        <div class="h-20" aria-hidden="true"></div>
+      )}
       <slot />
     </main>
     <Footer />
 
     <script is:inline>
       (function () {
-        var root = document.documentElement;
-        var toggleButtons = document.querySelectorAll('[data-theme-toggle]');
-
-        function syncToggleState() {
-          var isDark = root.classList.contains('dark');
-          toggleButtons.forEach(function (btn) {
-            btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
-            btn.setAttribute(
-              'aria-label',
-              isDark ? 'Ganti ke tema terang' : 'Ganti ke tema gelap'
-            );
-          });
+        var subNav = document.getElementById('sub-nav');
+        function syncScroll() {
+          if (!subNav) return;
+          if (window.scrollY > 40) subNav.setAttribute('data-scrolled', '');
+          else subNav.removeAttribute('data-scrolled');
         }
-
-        syncToggleState();
-
-        toggleButtons.forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            var nextDark = !root.classList.contains('dark');
-            root.classList.toggle('dark', nextDark);
-            try {
-              localStorage.setItem('allkos-theme', nextDark ? 'dark' : 'light');
-            } catch (e) {}
-            syncToggleState();
-          });
-        });
+        syncScroll();
+        window.addEventListener('scroll', syncScroll, { passive: true });
 
         var menuBtn = document.getElementById('mobile-menu-button');
         var mobileNav = document.getElementById('mobile-nav');
-        if (menuBtn && mobileNav) {
-          var openIcon = menuBtn.querySelector('[data-menu-open]');
-          var closeIcon = menuBtn.querySelector('[data-menu-close]');
+        if (!menuBtn || !mobileNav) return;
 
-          function setMenuOpen(open) {
-            menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-            menuBtn.setAttribute(
-              'aria-label',
-              open ? 'Tutup menu navigasi' : 'Buka menu navigasi'
-            );
-            mobileNav.hidden = !open;
-            if (openIcon && closeIcon) {
-              openIcon.classList.toggle('hidden', open);
-              closeIcon.classList.toggle('hidden', !open);
-            }
-          }
+        var openIcon = menuBtn.querySelector('[data-menu-open]');
+        var closeIcon = menuBtn.querySelector('[data-menu-close]');
 
-          menuBtn.addEventListener('click', function () {
-            setMenuOpen(mobileNav.hidden);
-          });
-
-          mobileNav.querySelectorAll('[data-mobile-nav-link]').forEach(function (link) {
-            link.addEventListener('click', function () {
-              setMenuOpen(false);
-            });
-          });
-
-          document.addEventListener('keydown', function (event) {
-            if (event.key === 'Escape' && !mobileNav.hidden) {
-              setMenuOpen(false);
-              menuBtn.focus();
-            }
-          });
+        function setMenu(open) {
+          menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          menuBtn.setAttribute('aria-label', open ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+          mobileNav.hidden = !open;
+          if (openIcon) openIcon.classList.toggle('hidden', open);
+          if (closeIcon) closeIcon.classList.toggle('hidden', !open);
         }
+
+        menuBtn.addEventListener('click', function () {
+          setMenu(mobileNav.hidden);
+        });
+
+        mobileNav.querySelectorAll('[data-mobile-nav-link]').forEach(function (link) {
+          link.addEventListener('click', function () {
+            setMenu(false);
+          });
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !mobileNav.hidden) {
+            setMenu(false);
+            menuBtn.focus();
+          }
+        });
       })();
     </script>
   </body>

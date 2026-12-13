@@ -20,17 +20,17 @@
 }
 
 html.dark {
-  --bg-canvas: #111111;
-  --bg-surface: #1A1F26;
-  --bg-surface-subtle: #151A20;
-  --border-hairline: #2B333E;
-  --ink-primary: #F5F7FA;
-  --ink-secondary: #B6BBC3;
-  --blue-primary: #5795D9;
-  --blue-hover: #69A3E2;
-  --blue-soft: #16283E;
-  --blue-link: #69A3E2;
-  --aura-primary: rgba(87, 149, 217, 0.18);
+  --bg-canvas: #0a0a0b;
+  --bg-surface: #111318;
+  --bg-surface-subtle: #171a21;
+  --border-hairline: rgba(255, 255, 255, 0.1);
+  --ink-primary: #f5f5f7;
+  --ink-secondary: rgba(255, 255, 255, 0.68);
+  --blue-primary: #6ba8ff;
+  --blue-hover: #8cc0ff;
+  --blue-soft: rgba(107, 168, 255, 0.14);
+  --blue-link: #6ba8ff;
+  --aura-primary: rgba(107, 168, 255, 0.18);
   --aura-secondary: rgba(12, 27, 48, 0.45);
   color-scheme: dark;
 }
