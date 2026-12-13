@@ -1,14 +1,17 @@
-export type ModuleSpan = 'featured' | 'wide' | 'standard';
-
 export interface FeatureModule {
   readonly id: string;
-  readonly index: string;
-  readonly label: string;
   readonly title: string;
   readonly summary: string;
-  readonly highlights: readonly string[];
-  readonly span: ModuleSpan;
-  readonly metricNote: string;
+  readonly illustration: string;
+  readonly illustrationAlt: string;
+}
+
+export interface BenefitCard {
+  readonly id: string;
+  readonly title: string;
+  readonly summary: string;
+  readonly illustration: string;
+  readonly illustrationAlt: string;
 }
 
 export interface FaqItem {

@@ -1,93 +1,71 @@
-import type { EngineeringPillar, FeatureModule } from '@domain/index';
+import type { BenefitCard, EngineeringPillar, FeatureModule } from '@domain/index';
 
 export const FEATURE_MODULES: readonly FeatureModule[] = [
   {
     id: 'duit',
-    index: '01',
-    label: 'DUIT',
-    title: 'Batas jajan harian yang hitungannya selalu jujur',
-    summary:
-      'Catat uang kos, listrik, internet, dan biaya tetap di awal bulan. AllKos langsung menghitung nominal aman yang boleh kamu pakai hari ini, lengkap dengan laporan 6 bulan dan Patungan yang bisa dibagikan ke WhatsApp.',
-    highlights: [
-      'Nominal safe-to-spend harian otomatis dari sisa hari bulan berjalan',
-      'Tagihan tetap bulanan kos tercatat terpisah dari pengeluaran harian',
-      'Laporan tren pengeluaran 6 bulan dalam angka tabular yang mudah dibaca',
-      'Split Bill (Patungan) dengan ringkasan teks siap tempel ke WhatsApp',
-    ],
-    span: 'featured',
-    metricNote: 'Semua nominal disimpan lokal dalam mata uang Rupiah tanpa sinkronisasi rekening bank.',
+    title: 'Duit',
+    summary: 'Hitung batas jajan harian, tagihan kos bulanan, laporan 6 bulan, dan patungan WhatsApp.',
+    illustration: '/images/illustrations/illus_duit.webp',
+    illustrationAlt: 'Ilustrasi fitur Duit AllKos',
   },
   {
     id: 'karier',
-    index: '02',
-    label: 'KARIER',
-    title: 'Pipeline lamaran kerja dari Saved sampai Offer',
-    summary:
-      'Pantau setiap lamaran magang atau kerja penuh waktu tanpa file spreadsheet berantakan. Simpan deskripsi pekerjaan untuk dibaca saat offline sebelum wawancara.',
-    highlights: [
-      'Tahapan jelas: Saved, Applied, Tes, Interview, dan Offer',
-      'Template pesan follow-up HR dalam Bahasa Indonesia dan Inggris',
-      'Pembaca Job Description offline agar tetap bisa dipelajari tanpa sinyal',
-      'Log aktivitas magang dan kerja harian untuk bahan evaluasi atau portofolio',
-    ],
-    span: 'wide',
-    metricNote: 'Cocok untuk mahasiswa tingkat akhir, fresh graduate, dan pekerja awal karier.',
+    title: 'Karier',
+    summary: 'Pantau lamaran kerja, baca JD offline, dan simpan template follow-up HR.',
+    illustration: '/images/illustrations/illus_karier.webp',
+    illustrationAlt: 'Ilustrasi fitur Karier AllKos',
   },
   {
     id: 'celengan',
-    index: '03',
-    label: 'CELENGAN & TRIP',
-    title: 'Target tabungan dengan batas setoran wajar',
-    summary:
-      'Sisihkan dana untuk ganti gawai, pulang kampung, atau self-reward tanpa mengganggu uang makan bulan ini.',
-    highlights: [
-      'Target terpisah untuk gadget, perjalanan, dan dana cadangan',
-      'Batas setoran per transaksi agar arus kas harian tetap aman',
-    ],
-    span: 'standard',
-    metricNote: 'Progres tabungan dihitung langsung di perangkat.',
+    title: 'Celengan & Trip',
+    summary: 'Kumpulkan target tabungan gadget atau liburan tanpa mengganggu uang makan bulanan.',
+    illustration: '/images/illustrations/illus_celengan.webp',
+    illustrationAlt: 'Ilustrasi fitur Celengan dan Trip AllKos',
   },
   {
     id: 'kamar',
-    index: '04',
-    label: 'KAMAR & AGENDA',
-    title: 'Pengingat stok kamar sebelum benar-benar habis',
-    summary:
-      'Token listrik bunyi tengah malam atau galon habis saat hujan bisa dicegah dengan pengingat rutin yang ringan.',
-    highlights: [
-      'Catat siklus token listrik, air galon, dan jadwal laundry',
-      'Notifikasi lokal di perangkat tanpa perlu akun cloud',
-    ],
-    span: 'standard',
-    metricNote: 'Notifikasi dijadwalkan langsung oleh sistem operasi Android dan iOS.',
+    title: 'Kamar & Agenda',
+    summary: 'Pengingat token listrik, air galon, dan jadwal laundry sebelum stok benar-benar habis.',
+    illustration: '/images/illustrations/illus_kamar.webp',
+    illustrationAlt: 'Ilustrasi fitur Kamar dan Agenda AllKos',
   },
   {
     id: 'makan',
-    index: '05',
-    label: 'MAKAN & HABIT',
-    title: 'Kebiasaan harian dan daftar warung hemat andalan',
-    summary:
-      'Jaga rutinitas kecil setiap hari lewat streak sederhana, sekaligus simpan daftar warung makan favorit lengkap dengan kisaran harga.',
-    highlights: [
-      'Pelacak kebiasaan harian dengan hitungan streak yang jernih',
-      'Direktori warung hemat pribadi berdasarkan menu dan harga',
-    ],
-    span: 'standard',
-    metricNote: 'Daftar warung sepenuhnya milik kamu dan bisa diakses offline.',
+    title: 'Makan & Habit',
+    summary: 'Bangun kebiasaan harian lewat streak sederhana dan simpan daftar warung hemat favorit.',
+    illustration: '/images/illustrations/illus_makan.webp',
+    illustrationAlt: 'Ilustrasi fitur Makan dan Habit AllKos',
   },
   {
     id: 'brankas',
-    index: '06',
-    label: 'BRANKAS & ASET',
-    title: 'Catatan sensitif terkunci biometrik plus jadwal servis motor',
-    summary:
-      'Simpan nomor penting, kontrak kos, atau catatan pribadi di balik kunci sidik jari dan Face ID. Catat juga jadwal ganti oli dan masa garansi barang.',
-    highlights: [
-      'Terkunci biometrik atau lockscreen bawaan perangkat',
-      'Pengingat servis motor berkala dan tanggal habis garansi elektronik',
-    ],
-    span: 'standard',
-    metricNote: 'Isi brankas dienkripsi dengan AES-256-GCM sebelum ditulis ke penyimpanan.',
+    title: 'Brankas & Aset',
+    summary: 'Simpan catatan penting terkunci biometrik lengkap dengan pengingat servis motor dan garansi.',
+    illustration: '/images/illustrations/illus_brankas.webp',
+    illustrationAlt: 'Ilustrasi fitur Brankas dan Aset AllKos',
+  },
+];
+
+export const PRIVACY_BENEFITS: readonly BenefitCard[] = [
+  {
+    id: 'offline',
+    title: 'Tetap jalan tanpa sinyal',
+    summary: 'Catat pengeluaran di warung atau baca catatan wawancara di kereta tanpa menunggu loading.',
+    illustration: '/images/empty/empty_wallet.webp',
+    illustrationAlt: 'Ilustrasi dompet AllKos',
+  },
+  {
+    id: 'backup',
+    title: 'Cadangan Google Drive pribadi',
+    summary: 'Aktifkan backup otomatis terenkripsi ke akun Google Drive atau iCloud milikmu sendiri.',
+    illustration: '/images/empty/empty_vault.webp',
+    illustrationAlt: 'Ilustrasi brankas pribadi AllKos',
+  },
+  {
+    id: 'export',
+    title: 'Ekspor data dalam satu ketukan',
+    summary: 'Unduh seluruh catatan ke file CSV kapan pun kamu mau tanpa biaya tambahan.',
+    illustration: '/images/empty/empty_files.webp',
+    illustrationAlt: 'Ilustrasi ekspor berkas AllKos',
   },
 ];
 

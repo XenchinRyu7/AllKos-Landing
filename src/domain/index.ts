@@ -1,6 +1,6 @@
 export type {
-  ModuleSpan,
   FeatureModule,
+  BenefitCard,
   FaqItem,
   ChangelogEntry,
   CommunityChannel,

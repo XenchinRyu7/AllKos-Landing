@@ -12,8 +12,7 @@ export const SITE_INFO = {
 } as const;
 
 export const PRIMARY_NAV: readonly NavItem[] = [
-  { label: 'Modul', href: '/#modul' },
-  { label: 'Arsitektur', href: '/#arsitektur' },
+  { label: 'Fitur', href: '/#fitur' },
   { label: 'Tentang', href: '/about' },
   { label: 'Komunitas', href: '/community' },
   { label: 'FAQ', href: '/#faq' },
@@ -21,8 +20,7 @@ export const PRIMARY_NAV: readonly NavItem[] = [
 
 export const FOOTER_PRODUCT_LINKS: readonly NavItem[] = [
   { label: 'Beranda', href: '/' },
-  { label: 'Enam Modul Utama', href: '/#modul' },
-  { label: 'Privasi Local-First', href: '/#arsitektur' },
+  { label: '6 Fitur Utama', href: '/#fitur' },
   { label: 'Tentang AllKos', href: '/about' },
   { label: 'Komunitas & Rilis', href: '/community' },
 ];
