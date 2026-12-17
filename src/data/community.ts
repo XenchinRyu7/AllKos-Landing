@@ -34,10 +34,10 @@ export const PUBLIC_ROADMAP: readonly RoadmapItem[] = [
   },
   {
     id: 'rm-android',
-    status: 'Sedang dikerjakan',
-    title: 'Penyempurnaan rilis Android',
+    status: 'Selesai',
+    title: 'Rilis Beta Android (Pengujian Tertutup Google Play)',
     detail:
-      'Perapian alur Patungan WhatsApp, widget ringkas batas jajan, dan stabilitas rilis beta.',
+      'Versi v0.10.7 aktif di Google Play Closed Testing dengan logo baru, mutasi rentang tanggal ala bank, switcher Indonesia/English, dan proteksi konflik Google Drive.',
   },
   {
     id: 'rm-ios',
@@ -56,6 +56,19 @@ export const PUBLIC_ROADMAP: readonly RoadmapItem[] = [
 ];
 
 export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
+  {
+    version: 'v0.10.7',
+    date: 'Desember 2026',
+    channel: 'Beta',
+    title: 'Logo baru, mutasi per tanggal ala bank, & bahasa English',
+    items: [
+      'Identitas logo baru AllKos lengkap dengan animasi splash screen Android 12+.',
+      'Filter rentang tanggal mutasi (Hari Ini, 7 Hari, Bulan Ini, & Pilih Tanggal), pencarian cepat, grup per tanggal, dan ringkasan keluar/masuk di tab Duit.',
+      'Pilihan bahasa Indonesia & English langsung di Pengaturan tanpa perlu restart.',
+      'Deteksi konflik cadangan Google Drive (pilihan Pulihkan vs Timpa saat pertama kali login di perangkat baru).',
+      'Preset nominal 1-tap saat catat transaksi & peningkatan haptic feedback.',
+    ],
+  },
   {
     version: 'v0.9.0-beta',
     date: 'Desember 2026',

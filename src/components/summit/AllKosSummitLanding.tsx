@@ -60,13 +60,13 @@ const ALLKOS_SCREENSHOTS: SttScreenshot[] = [
   {
     id: "duit",
     label: "Duit",
-    title: "Laporan bulanan, tagihan tetap, dan hitung patungan",
+    title: "Mutasi per tanggal ala bank, tagihan tetap, & patungan",
     summary:
-      "Semua pemasukan, pengeluaran, tagihan kos bulanan, dan split bill makan bareng teman tersimpan rapi dengan rekap kategori terbesar.",
+      "Filter riwayat transaksi berdasarkan rentang tanggal (Hari Ini, 7 Hari, Bulan Ini, atau Pilih Tanggal), cari catatan, catat cepat dengan preset 1-tap, sampai hitung split bill.",
     bullets: [
-      "Grafik laporan bulanan 6 bulan terakhir untuk memantau pola belanja",
-      "Checklist tagihan tetap bulanan seperti kos, Wi-Fi, dan token listrik",
-      "Kalkulator patungan lengkap dengan input pajak/service dan kirim ke WhatsApp",
+      "Filter rentang tanggal mutasi, pencarian cepat, grup per tanggal, dan ringkasan keluar/masuk",
+      "Preset nominal 1-tap (10rb–100rb) saat catat transaksi biar makin cepat",
+      "Checklist tagihan tetap bulanan dan kalkulator patungan siap kirim ke WhatsApp",
     ],
     src: "/screenshots/duit-dark.webp",
     alt: "Layar Duit AllKos menampilkan laporan bulanan, pengeluaran terbesar, dan daftar mutasi",
@@ -120,11 +120,11 @@ export default function AllKosSummitLanding() {
       loginHref={SITE_INFO.discordUrl}
       waitlistHref="/waitlist"
       hero={{
-        eyebrow: "Akses Awal",
+        eyebrow: "Akses Awal v0.10.7",
         eyebrowTag: "Google Play Store",
         eyebrowFaces: [],
         title: ["Satu aplikasi untuk", "hidup anak kos."],
-        text: "Kelola jatah jajan harian, tagihan tetap, lamaran kerja, dan urusan kos dari satu aplikasi simpel yang nyaman dipakai tiap hari.",
+        text: "Kelola jatah jajan harian, mutasi per tanggal, tagihan kos, lamaran kerja, dan cadangan Google Drive pribadi dalam bahasa Indonesia & English.",
         cta: "Gabung Waitlist",
         photo: {
           src: U("1519681393784-d120267933ba", 2400),
