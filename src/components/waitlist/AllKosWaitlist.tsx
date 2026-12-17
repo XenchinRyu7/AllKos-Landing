@@ -1,9 +1,7 @@
 "use client";
 
-import * as React from "react";
 import { motion, easeOut } from "motion/react";
-import { Loader2, ArrowLeft, CheckCircle2 } from "lucide-react";
-import { Toaster, toast } from "sonner";
+import { ArrowLeft, CheckCircle2, Download, ExternalLink } from "lucide-react";
 import { SITE_INFO } from "@data/navigation";
 
 const variants = {
@@ -12,9 +10,9 @@ const variants = {
     opacity: 1,
     translateY: 0,
     transition: {
-      delay: custom * 0.2,
+      delay: custom * 0.16,
       ease: easeOut,
-      duration: 0.5,
+      duration: 0.45,
     },
   }),
 };
@@ -27,62 +25,6 @@ const AVATARS = [
 ];
 
 export default function AllKosWaitlist() {
-  const [email, setEmail] = React.useState("");
-  const [isPending, setIsPending] = React.useState(false);
-  const [submittedEmail, setSubmittedEmail] = React.useState<string | null>(null);
-  const [fallbackHref, setFallbackHref] = React.useState<string | null>(null);
-
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const cleaned = email.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cleaned)) {
-      toast.error("Masukkan alamat email Gmail yang valid.");
-      return;
-    }
-
-    setIsPending(true);
-    setFallbackHref(null);
-
-    const controller = new AbortController();
-    const timeoutId = window.setTimeout(() => controller.abort(), 10000);
-
-    try {
-      const res = await fetch("/api/waitlist", {
-        method: "POST",
-        signal: controller.signal,
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          email: cleaned,
-          source: "allkos.saefulrohman.dev/waitlist",
-        }),
-      });
-
-      const data = await res.json().catch(() => null);
-      if (!res.ok || !data?.ok) throw new Error(data?.error || `HTTP ${res.status}`);
-
-      setSubmittedEmail(cleaned);
-      setEmail("");
-      toast.success(
-        data.alreadyRegistered
-          ? "Email kamu sudah tercatat sebelumnya di daftar tunggu AllKos."
-          : "Email kamu sudah masuk daftar tunggu AllKos!"
-      );
-    } catch {
-      const subject = encodeURIComponent(`[AllKos Waitlist Play Store] ${cleaned}`);
-      const body = encodeURIComponent(
-        `Halo AllKos,\n\nSaya ingin bergabung di akses awal Google Play Store dengan email:\n${cleaned}\n`
-      );
-      setFallbackHref(`mailto:${SITE_INFO.contactEmail}?subject=${subject}&body=${body}`);
-      toast.error("Pengiriman otomatis gagal. Coba lagi atau kirim manual lewat email.");
-    } finally {
-      window.clearTimeout(timeoutId);
-      setIsPending(false);
-    }
-  };
-
   return (
     <main className="min-h-screen w-full flex items-center justify-center bg-radial from-gray-800 to-gray-900 text-white relative overflow-hidden">
       <div
@@ -104,6 +46,13 @@ export default function AllKosWaitlist() {
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             <span>AllKos</span>
           </a>
+          <a
+            href="/download"
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium text-white/85 hover:bg-white/10 transition-colors"
+          >
+            <Download className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Download</span>
+          </a>
         </div>
 
         <motion.div
@@ -111,96 +60,50 @@ export default function AllKosWaitlist() {
           animate="visible"
           className="flex-1 flex flex-col justify-center items-center text-center py-10"
         >
-          <header className="space-y-3 mb-10 w-full">
+          <motion.div custom={0} variants={variants} className="mb-5">
+            <span className="inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-400/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-sky-300">
+              <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
+              <span>HAS BEEN LAUNCHED • v0.10.7</span>
+            </span>
+          </motion.div>
+
+          <header className="space-y-3 mb-9 w-full">
             <motion.h1
-              custom={0}
+              custom={1}
               variants={variants}
-              className="leading-normal text-4xl sm:text-6xl bg-clip-text text-transparent bg-gradient-to-r from-white to-white/60"
+              className="leading-normal text-4xl sm:text-6xl bg-clip-text text-transparent bg-gradient-to-r from-white to-white/65"
               style={{ fontFamily: "'Cal Sans', 'Plus Jakarta Sans Variable', sans-serif", fontWeight: 400 }}
             >
-              Gabung Waitlist AllKos
+              AllKos Telah Diluncurkan!
             </motion.h1>
-            <motion.div custom={1} variants={variants}>
+            <motion.div custom={2} variants={variants}>
               <p className="text-lg sm:text-xl text-white/65 text-balance max-w-2xl mx-auto leading-relaxed">
-                Daftarkan email Gmail kamu untuk dapat undangan akses awal AllKos di Google Play Store sebelum rilis publik.
+                Waitlist sudah resmi ditutup karena AllKos v0.10.7 kini sudah bisa langsung diunduh untuk Android (APK & Google Play) dan iOS (IPA).
               </p>
             </motion.div>
           </header>
 
-          <motion.div custom={2} variants={variants} className="w-full max-w-md mb-8">
-            {submittedEmail ? (
-              <div className="rounded-xl bg-white/5 ring-1 ring-white/20 p-6 text-left space-y-4">
-                <div className="flex items-center gap-2.5 text-sky-400 font-semibold">
-                  <CheckCircle2 className="w-5 h-5" aria-hidden="true" />
-                  <span>Kamu sudah masuk daftar tunggu</span>
-                </div>
-                <p className="text-sm text-white/75 leading-relaxed">
-                  Email <strong className="text-white">{submittedEmail}</strong> sudah kami terima.
-                  Link undangan Google Play Store akan segera dikirim ke email kamu.
-                </p>
-                <div className="flex flex-wrap gap-2.5 pt-1">
-                  <a
-                    href={SITE_INFO.discordUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center rounded-lg bg-white text-gray-950 hover:bg-white/90 text-sm font-semibold px-4 min-h-[42px] transition-colors"
-                  >
-                    Gabung Discord AllKos
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => setSubmittedEmail(null)}
-                    className="inline-flex items-center justify-center rounded-lg bg-white/10 hover:bg-white/15 text-white text-sm font-medium px-4 min-h-[42px] transition-colors cursor-pointer"
-                  >
-                    Daftar email lain
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="w-full space-y-3" noValidate>
-                <label htmlFor="waitlist-email" className="sr-only">
-                  Alamat email Gmail
-                </label>
-                <div className="flex overflow-hidden rounded-xl bg-white/5 p-1 ring-1 gap-1 ring-white/20 focus-within:ring-2 focus-within:ring-blue-500 transition-shadow">
-                  <input
-                    id="waitlist-email"
-                    name="email"
-                    type="email"
-                    autoComplete="email"
-                    inputMode="email"
-                    placeholder="Masukkan email Gmail kamu"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="w-full min-h-[42px] px-3.5 border-0 rounded-lg bg-transparent text-white placeholder:text-white/50 focus:outline-none text-sm sm:text-base"
-                  />
-                  <button
-                    type="submit"
-                    disabled={isPending}
-                    className="shrink-0 inline-flex items-center justify-center rounded-lg bg-white text-gray-950 hover:bg-white/90 font-medium text-sm px-4 min-h-[42px] transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
-                  >
-                    {isPending ? (
-                      <Loader2 className="w-4 h-4 animate-spin" aria-label="Mengirim" />
-                    ) : (
-                      "Daftar Beta"
-                    )}
-                  </button>
-                </div>
-
-                {fallbackHref && (
-                  <p className="text-xs text-rose-300 text-center">
-                    Gagal kirim otomatis?{" "}
-                    <a href={fallbackHref} className="underline text-white">
-                      Kirim manual lewat email
-                    </a>
-                  </p>
-                )}
-              </form>
-            )}
+          <motion.div custom={3} variants={variants} className="flex flex-wrap items-center justify-center gap-3 mb-10">
+            <a
+              href="/download"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-white text-gray-950 hover:bg-white/90 font-semibold text-sm sm:text-base px-6 min-h-[48px] transition-colors"
+            >
+              <Download className="w-4 h-4" aria-hidden="true" />
+              <span>Unduh Android & iOS</span>
+            </a>
+            <a
+              href="https://play.google.com/store/apps/details?id=com.saefulrdevs.allkos"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-white/10 hover:bg-white/15 ring-1 ring-white/15 text-white font-medium text-sm sm:text-base px-5 min-h-[48px] transition-colors"
+            >
+              <span>Google Play Store</span>
+              <ExternalLink className="w-4 h-4 opacity-75" aria-hidden="true" />
+            </a>
           </motion.div>
 
           <motion.div
-            custom={3}
+            custom={4}
             variants={variants}
             className="flex items-center justify-center space-x-4"
           >
@@ -219,12 +122,15 @@ export default function AllKosWaitlist() {
               ))}
             </div>
             <p className="text-white text-sm opacity-70">
-              Terbuka untuk tester awal Google Play
+              Terima kasih untuk seluruh pendaftar waitlist & tester awal!
             </p>
           </motion.div>
         </motion.div>
 
         <footer className="pt-8 flex justify-center items-center gap-6 text-sm text-white/55">
+          <a href="/download" className="hover:text-white transition-colors">
+            Download
+          </a>
           <a
             href={SITE_INFO.discordUrl}
             target="_blank"
@@ -239,24 +145,8 @@ export default function AllKosWaitlist() {
           <a href="/terms" className="hover:text-white transition-colors">
             Ketentuan
           </a>
-          <a href={`mailto:${SITE_INFO.contactEmail}`} className="hover:text-white transition-colors">
-            {SITE_INFO.contactEmail}
-          </a>
         </footer>
       </div>
-
-      <Toaster
-        position="bottom-center"
-        toastOptions={{
-          style: {
-            background: "rgb(23 23 23)",
-            color: "white",
-            border: "1px solid rgb(63 63 70)",
-          },
-          className: "rounded-xl",
-          duration: 5000,
-        }}
-      />
     </main>
   );
 }

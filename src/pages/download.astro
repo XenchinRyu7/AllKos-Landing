@@ -1,0 +1,178 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { SITE_INFO } from '@data/navigation';
+
+const ANDROID_APK_URL =
+  'https://github.com/XenchinRyu7/AllKos-Landing/releases/download/v0.10.7/AllKos-v0.10.7.apk';
+const IOS_IPA_URL =
+  'https://github.com/XenchinRyu7/AllKos-Landing/releases/download/v0.10.7/AllKos-v0.10.7-unsigned.ipa';
+const PLAY_STORE_URL =
+  'https://play.google.com/store/apps/details?id=com.saefulrdevs.allkos';
+
+const meta = {
+  title: 'Unduh AllKos v0.10.7 (Android & iOS) | AllKos',
+  description:
+    'Unduh AllKos v0.10.7 langsung untuk Android (APK & Google Play) dan iPhone (IPA). Gratis, tanpa iklan, dan 100% lokal di perangkatmu.',
+  canonicalPath: '/download',
+};
+
+const HIGHLIGHTS = [
+  {
+    title: 'Logo Baru & Animated Splash',
+    detail: 'Identitas visual baru AllKos lengkap dengan animasi splash screen yang halus saat membuka aplikasi.',
+  },
+  {
+    title: 'Mutasi Per Tanggal ala Bank',
+    detail: 'Filter riwayat transaksi Hari Ini, 7 Hari, Bulan Ini, atau Pilih Tanggal plus pencarian & ringkasan periode.',
+  },
+  {
+    title: 'Bahasa Indonesia & English',
+    detail: 'Ubah bahasa aplikasi langsung dari Pengaturan secara instan tanpa perlu restart.',
+  },
+  {
+    title: '100% Lokal & Privat',
+    detail: 'Seluruh data keuangan, karier, dan brankas tersimpan di HP dengan opsi cadangan Google Drive atau file .allkos.',
+  },
+];
+---
+
+<BaseLayout
+  meta={meta}
+  heroTag="Rilis v0.10.7 • Telah Diluncurkan"
+  heroTitle="Unduh AllKos."
+  heroSubtitle="Pilih perangkatmu untuk mulai mengatur jatah jajan harian, mutasi per tanggal, lamaran kerja, dan urusan kos secara 100% lokal."
+  heroPhoto="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=2200&q=80"
+>
+  <section class="mx-auto max-w-[1160px] px-6 py-16 sm:py-20">
+    <!-- Two-Column Platform Download Cards -->
+    <div class="grid gap-6 lg:grid-cols-2">
+      <!-- Android Card -->
+      <article class="flex flex-col justify-between rounded-[24px] border border-white/10 bg-[#12141a] p-7 sm:p-9">
+        <div>
+          <div class="flex items-center justify-between gap-4">
+            <div class="inline-flex items-center gap-3">
+              <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#6ba8ff]/15 text-[#8fc0ff] ring-1 ring-[#6ba8ff]/30">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M17.523 15.341a1 1 0 1 1 0-2 1 1 0 0 1 0 2m-11.046 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2m11.405-6.02 1.997-3.46a.416.416 0 0 0-.152-.567.416.416 0 0 0-.568.152l-2.022 3.503C15.59 8.244 13.853 7.85 12 7.85s-3.59.394-5.137 1.099L4.841 5.446a.416.416 0 0 0-.568-.152.416.416 0 0 0-.152.567l1.997 3.46C2.688 11.186.343 14.658 0 18.761h24c-.344-4.103-2.688-7.575-6.118-9.44" />
+                </svg>
+              </span>
+              <div>
+                <h2 class="text-[22px] font-medium tracking-[-0.025em] text-white">Android</h2>
+                <p class="text-[13px] text-white/55">v0.10.7 (Build 19) • Android 8.0+</p>
+              </div>
+            </div>
+            <span class="rounded-full bg-[#6ba8ff]/15 px-3 py-1 text-[12px] font-medium text-[#8fc0ff]">
+              Rekomendasi
+            </span>
+          </div>
+
+          <p class="mt-5 text-[15px] leading-relaxed text-white/75">
+            Install langsung file APK resmi yang sudah ditandatangani (signed release) atau unduh lewat Google Play Store untuk pembaruan otomatis.
+          </p>
+
+          <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+            <a
+              href={ANDROID_APK_URL}
+              class="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-full bg-[#6ba8ff] px-6 text-[14.5px] font-medium text-[#07101f] transition-colors hover:bg-[#8bc0ff]"
+            >
+              <span>Download APK (v0.10.7)</span>
+            </a>
+            <a
+              href={PLAY_STORE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-[46px] items-center justify-center rounded-full border border-white/15 bg-white/5 px-5 text-[14px] font-medium text-white transition-colors hover:bg-white/10"
+            >
+              Google Play Store
+            </a>
+          </div>
+        </div>
+
+        <div class="mt-7 rounded-2xl border border-white/8 bg-black/30 p-5">
+          <p class="text-[12px] font-semibold uppercase tracking-[0.12em] text-white/50">Cara Install APK</p>
+          <ol class="mt-3 space-y-2 text-[13.5px] leading-relaxed text-white/75">
+            <li>1. Tap tombol <strong>Download APK (v0.10.7)</strong> di atas (~9.4 MB).</li>
+            <li>2. Buka file <code class="rounded bg-white/10 px-1.5 py-0.5 text-[12px] text-white">AllKos-v0.10.7.apk</code> dari notifikasi atau folder Downloads.</li>
+            <li>3. Izinkan pemasangan dari browser jika diminta, lalu tap <strong>Install</strong>.</li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- iOS Card -->
+      <article class="flex flex-col justify-between rounded-[24px] border border-white/10 bg-[#12141a] p-7 sm:p-9">
+        <div>
+          <div class="flex items-center justify-between gap-4">
+            <div class="inline-flex items-center gap-3">
+              <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/10 text-white ring-1 ring-white/15">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.86-1.01 2.97 1.08.08 2.16-.54 2.83-1.34" />
+                </svg>
+              </span>
+              <div>
+                <h2 class="text-[22px] font-medium tracking-[-0.025em] text-white">iOS (iPhone)</h2>
+                <p class="text-[13px] text-white/55">v0.10.7 (Build 19) • iOS 17+ • ARM64</p>
+              </div>
+            </div>
+            <span class="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[12px] font-medium text-white/75">
+              Sideload IPA
+            </span>
+          </div>
+
+          <p class="mt-5 text-[15px] leading-relaxed text-white/75">
+            Build native SwiftUI + Rust Core dengan fitur setara versi Android v0.10.7. Dirilis langsung dalam format <code class="rounded bg-white/10 px-1.5 py-0.5 text-[12.5px] text-white">.ipa</code> agar tetap gratis tanpa App Store.
+          </p>
+
+          <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+            <a
+              href={IOS_IPA_URL}
+              class="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-full bg-white px-6 text-[14.5px] font-medium text-[#0a0a0b] transition-colors hover:bg-white/90"
+            >
+              <span>Download IPA (v0.10.7)</span>
+            </a>
+            <a
+              href={SITE_INFO.discordUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-[46px] items-center justify-center rounded-full border border-white/15 bg-white/5 px-5 text-[14px] font-medium text-white transition-colors hover:bg-white/10"
+            >
+              Bantuan di Discord
+            </a>
+          </div>
+        </div>
+
+        <div class="mt-7 rounded-2xl border border-white/8 bg-black/30 p-5">
+          <p class="text-[12px] font-semibold uppercase tracking-[0.12em] text-white/50">Cara Install di iPhone (Gratis, Tanpa Jailbreak)</p>
+          <ol class="mt-3 space-y-2 text-[13.5px] leading-relaxed text-white/75">
+            <li>1. Karena iOS membatasi instalasi langsung dari Safari, pasang <code class="rounded bg-white/10 px-1.5 py-0.5 text-[12px] text-white">.ipa</code> lewat <strong>AltStore</strong>, <strong>SideStore</strong>, atau <strong>Sideloadly</strong> (gratis pakai Apple ID biasa).</li>
+            <li>2. Buka file <code class="rounded bg-white/10 px-1.5 py-0.5 text-[12px] text-white">AllKos-v0.10.7-unsigned.ipa</code> di aplikasi sideload pilihanmu.</li>
+            <li>3. Aktifkan <em>Developer Mode</em> & percayai sertifikat di <strong>Settings → General → VPN & Device Management</strong>.</li>
+          </ol>
+        </div>
+      </article>
+    </div>
+
+    <!-- What's New in v0.10.7 -->
+    <div class="mt-14">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#8fc0ff]">Pembaruan v0.10.7</p>
+          <h2 class="mt-2 text-[26px] font-medium tracking-[-0.03em] text-white sm:text-[32px]">
+            Apa yang baru di rilis ini
+          </h2>
+        </div>
+        <a href="/community" class="text-[14px] font-medium text-[#8fc0ff] hover:underline">
+          Lihat seluruh changelog →
+        </a>
+      </div>
+
+      <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {HIGHLIGHTS.map((item) => (
+          <div class="rounded-2xl border border-white/8 bg-[#12141a] p-5">
+            <h3 class="text-[15.5px] font-medium text-white">{item.title}</h3>
+            <p class="mt-2 text-[13.5px] leading-relaxed text-white/65">{item.detail}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -112,20 +112,21 @@ export default function AllKosSummitLanding() {
       brandIconSrc="/images/allkos-icon.png"
       nav={[
         { label: "Beranda", to: "top" },
+        { label: "Download", href: "/download" },
         { label: "Tentang", href: "/about" },
         { label: "Komunitas", href: "/community" },
         { label: "Privasi", href: "/privacy" },
       ]}
       login="Discord"
       loginHref={SITE_INFO.discordUrl}
-      waitlistHref="/waitlist"
+      waitlistHref="/download"
       hero={{
-        eyebrow: "Akses Awal v0.10.7",
-        eyebrowTag: "Google Play Store",
+        eyebrow: "Rilis v0.10.7",
+        eyebrowTag: "Android & iOS",
         eyebrowFaces: [],
         title: ["Satu aplikasi untuk", "hidup anak kos."],
         text: "Kelola jatah jajan harian, mutasi per tanggal, tagihan kos, lamaran kerja, dan cadangan Google Drive pribadi dalam bahasa Indonesia & English.",
-        cta: "Gabung Waitlist",
+        cta: "Unduh Sekarang",
         photo: {
           src: U("1519681393784-d120267933ba", 2400),
           alt: "Pegunungan bersalju di bawah langit malam berbintang",
@@ -159,9 +160,9 @@ export default function AllKosSummitLanding() {
       hidePricing={true}
       hideTestimonials={true}
       cta={{
-        title: "Coba AllKos lebih awal di Google Play",
-        text: "Daftarkan email Gmail kamu buat masuk daftar undangan akses awal. Gratis dan tanpa iklan.",
-        primary: "Gabung Waitlist",
+        title: "Unduh AllKos v0.10.7 sekarang",
+        text: "Tersedia untuk Android (APK & Google Play) dan iPhone (IPA). Gratis, pribadi, dan bebas iklan.",
+        primary: "Unduh Sekarang",
         secondary: "Masuk Discord AllKos",
         photo: {
           src: U("1506905925346-21bda4d32df4", 2200),
@@ -172,7 +173,7 @@ export default function AllKosSummitLanding() {
       }}
       onCta={(which) => {
         if (which === "primary") {
-          window.location.href = "/waitlist";
+          window.location.href = "/download";
         } else {
           window.open(SITE_INFO.discordUrl, "_blank", "noopener,noreferrer");
         }
@@ -184,7 +185,7 @@ export default function AllKosSummitLanding() {
             title: "AllKos",
             links: [
               { label: "Beranda", href: "/" },
-              { label: "Gabung Waitlist", href: "/waitlist" },
+              { label: "Download Android & iOS", href: "/download" },
               { label: "Tentang", href: "/about" },
               { label: "Komunitas", href: "/community" },
             ],

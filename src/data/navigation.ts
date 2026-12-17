@@ -11,6 +11,7 @@ export const SITE_INFO = {
 
 export const PRIMARY_NAV: readonly NavItem[] = [
   { label: 'Beranda', href: '/' },
+  { label: 'Download', href: '/download' },
   { label: 'Tentang', href: '/about' },
   { label: 'Komunitas', href: '/community' },
   { label: 'Privasi', href: '/privacy' },
@@ -18,7 +19,7 @@ export const PRIMARY_NAV: readonly NavItem[] = [
 
 export const FOOTER_PRODUCT_LINKS: readonly NavItem[] = [
   { label: 'Beranda', href: '/' },
-  { label: 'Gabung Waitlist', href: '/waitlist' },
+  { label: 'Download Android & iOS', href: '/download' },
   { label: 'Tentang AllKos', href: '/about' },
   { label: 'Komunitas & Rilis', href: '/community' },
 ];
