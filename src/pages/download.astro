@@ -58,16 +58,16 @@ const HIGHLIGHTS = [
               </span>
               <div>
                 <h2 class="text-[22px] font-medium tracking-[-0.025em] text-white">Android</h2>
-                <p class="text-[13px] text-white/55">v0.10.7 (Build 19) • Android 8.0+</p>
+                <p class="text-[13px] text-white/55">Versi 0.10.7 • Android 8.0 ke atas</p>
               </div>
             </div>
             <span class="rounded-full bg-[#6ba8ff]/15 px-3 py-1 text-[12px] font-medium text-[#8fc0ff]">
-              Rekomendasi
+              Paling Mudah
             </span>
           </div>
 
           <p class="mt-5 text-[15px] leading-relaxed text-white/75">
-            Install langsung file APK resmi yang sudah ditandatangani (signed release) atau unduh lewat Google Play Store untuk pembaruan otomatis.
+            Pasang langsung di HP Android kamu secara gratis, atau unduh lewat Google Play Store supaya selalu dapat update otomatis.
           </p>
 
           <div class="mt-6 flex flex-col gap-3 sm:flex-row">
@@ -75,7 +75,7 @@ const HIGHLIGHTS = [
               href={ANDROID_APK_URL}
               class="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-full bg-[#6ba8ff] px-6 text-[14.5px] font-medium text-[#07101f] transition-colors hover:bg-[#8bc0ff]"
             >
-              <span>Download APK (v0.10.7)</span>
+              <span>Download untuk Android</span>
             </a>
             <a
               href={PLAY_STORE_URL}
@@ -89,11 +89,11 @@ const HIGHLIGHTS = [
         </div>
 
         <div class="mt-7 rounded-2xl border border-white/8 bg-black/30 p-5">
-          <p class="text-[12px] font-semibold uppercase tracking-[0.12em] text-white/50">Cara Install APK</p>
+          <p class="text-[12px] font-semibold uppercase tracking-[0.12em] text-white/50">Cara Pasang di Android</p>
           <ol class="mt-3 space-y-2 text-[13.5px] leading-relaxed text-white/75">
-            <li>1. Tap tombol <strong>Download APK (v0.10.7)</strong> di atas (~9.4 MB).</li>
-            <li>2. Buka file <code class="rounded bg-white/10 px-1.5 py-0.5 text-[12px] text-white">AllKos-v0.10.7.apk</code> dari notifikasi atau folder Downloads.</li>
-            <li>3. Izinkan pemasangan dari browser jika diminta, lalu tap <strong>Install</strong>.</li>
+            <li>1. Tap tombol <strong>Download untuk Android</strong> di atas (~9 MB).</li>
+            <li>2. Buka file yang selesai diunduh dari notifikasi atau folder Unduhan.</li>
+            <li>3. Jika muncul izin pasang dari browser, pilih <strong>Izinkan</strong> lalu tap <strong>Install</strong>.</li>
           </ol>
         </div>
       </article>
@@ -110,16 +110,16 @@ const HIGHLIGHTS = [
               </span>
               <div>
                 <h2 class="text-[22px] font-medium tracking-[-0.025em] text-white">iOS (iPhone)</h2>
-                <p class="text-[13px] text-white/55">v0.10.7 (Build 19) • iOS 17+ • ARM64</p>
+                <p class="text-[13px] text-white/55">Versi 0.10.7 • iOS 17 ke atas</p>
               </div>
             </div>
             <span class="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[12px] font-medium text-white/75">
-              Sideload IPA
+              Akses Langsung
             </span>
           </div>
 
           <p class="mt-5 text-[15px] leading-relaxed text-white/75">
-            Build native SwiftUI + Rust Core dengan fitur setara versi Android v0.10.7. Dirilis langsung dalam format <code class="rounded bg-white/10 px-1.5 py-0.5 text-[12.5px] text-white">.ipa</code> agar tetap gratis tanpa App Store.
+            AllKos juga tersedia gratis untuk iPhone dengan fitur yang sama lengkapnya. Karena saat ini belum tersedia di App Store, pemasangannya dibantu aplikasi gratis seperti AltStore atau SideStore.
           </p>
 
           <div class="mt-6 flex flex-col gap-3 sm:flex-row">
@@ -127,7 +127,7 @@ const HIGHLIGHTS = [
               href={IOS_IPA_URL}
               class="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-full bg-white px-6 text-[14.5px] font-medium text-[#0a0a0b] transition-colors hover:bg-white/90"
             >
-              <span>Download IPA (v0.10.7)</span>
+              <span>Download untuk iPhone</span>
             </a>
             <a
               href={SITE_INFO.discordUrl}
@@ -135,17 +135,17 @@ const HIGHLIGHTS = [
               rel="noopener noreferrer"
               class="inline-flex min-h-[46px] items-center justify-center rounded-full border border-white/15 bg-white/5 px-5 text-[14px] font-medium text-white transition-colors hover:bg-white/10"
             >
-              Bantuan di Discord
+              Tanya di Discord
             </a>
           </div>
         </div>
 
         <div class="mt-7 rounded-2xl border border-white/8 bg-black/30 p-5">
-          <p class="text-[12px] font-semibold uppercase tracking-[0.12em] text-white/50">Cara Install di iPhone (Gratis, Tanpa Jailbreak)</p>
+          <p class="text-[12px] font-semibold uppercase tracking-[0.12em] text-white/50">Cara Pasang di iPhone (Gratis)</p>
           <ol class="mt-3 space-y-2 text-[13.5px] leading-relaxed text-white/75">
-            <li>1. Karena iOS membatasi instalasi langsung dari Safari, pasang <code class="rounded bg-white/10 px-1.5 py-0.5 text-[12px] text-white">.ipa</code> lewat <strong>AltStore</strong>, <strong>SideStore</strong>, atau <strong>Sideloadly</strong> (gratis pakai Apple ID biasa).</li>
-            <li>2. Buka file <code class="rounded bg-white/10 px-1.5 py-0.5 text-[12px] text-white">AllKos-v0.10.7-unsigned.ipa</code> di aplikasi sideload pilihanmu.</li>
-            <li>3. Aktifkan <em>Developer Mode</em> & percayai sertifikat di <strong>Settings → General → VPN & Device Management</strong>.</li>
+            <li>1. Unduh file AllKos lewat tombol <strong>Download untuk iPhone</strong> di atas (~5.7 MB).</li>
+            <li>2. Buka file tersebut lewat <strong>AltStore</strong>, <strong>SideStore</strong>, atau <strong>Sideloadly</strong> menggunakan Apple ID kamu.</li>
+            <li>3. Setelah selesai terpasang, AllKos langsung muncul di layar utama dan siap dipakai.</li>
           </ol>
         </div>
       </article>
