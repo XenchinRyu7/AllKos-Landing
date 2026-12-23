@@ -37,7 +37,7 @@ export const PUBLIC_ROADMAP: readonly RoadmapItem[] = [
     status: 'Selesai',
     title: 'Rilis Beta Android (Pengujian Tertutup Google Play)',
     detail:
-      'Versi v0.10.7 aktif di Google Play Closed Testing dengan logo baru, mutasi rentang tanggal ala bank, switcher Indonesia/English, dan proteksi konflik Google Drive.',
+      'Versi v0.10.8 aktif di Google Play Closed Testing dengan Home Screen Widget, pengingat otomatis H-3/H-0, analitik kategori pengeluaran, dan input ketik cepat 0 MB.',
   },
   {
     id: 'rm-ios',
@@ -56,6 +56,18 @@ export const PUBLIC_ROADMAP: readonly RoadmapItem[] = [
 ];
 
 export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
+  {
+    version: 'v0.10.8',
+    date: 'Desember 2026',
+    channel: 'Beta',
+    title: 'Home Screen Widget, pengingat otomatis H-3/H-0, analitik kategori, & ketik cepat',
+    items: [
+      'Home Screen Widget 4x2 untuk memantau Sisa Jatah Aman Hari Ini langsung dari layar utama lengkap dengan tombol + catat cepat.',
+      'Notifikasi pengingat otomatis lokal (H-3 & H-0) untuk Tagihan Tetap, Rutinitas Kamar, dan Jadwal Interview dengan ikon notifikasi monokrom AllKos.',
+      'Kartu Analitik Pengeluaran di tab Duit dengan grafik breakdown persentase per kategori dan perbandingan pengeluaran Bulan Ini vs Bulan Lalu.',
+      'Mode Ketik Cepat natural (0 MB, 100% offline) untuk mencatat banyak transaksi sekaligus seperti "kopi 25rb, nasi padang 22rb, parkir 3rb".',
+    ],
+  },
   {
     version: 'v0.10.7',
     date: 'Desember 2026',

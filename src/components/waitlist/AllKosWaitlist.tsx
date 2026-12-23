@@ -63,7 +63,7 @@ export default function AllKosWaitlist() {
           <motion.div custom={0} variants={variants} className="mb-5">
             <span className="inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-400/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-sky-300">
               <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
-              <span>HAS BEEN LAUNCHED • v0.10.7</span>
+              <span>HAS BEEN LAUNCHED • v0.10.8</span>
             </span>
           </motion.div>
 
@@ -78,7 +78,7 @@ export default function AllKosWaitlist() {
             </motion.h1>
             <motion.div custom={2} variants={variants}>
               <p className="text-lg sm:text-xl text-white/65 text-balance max-w-2xl mx-auto leading-relaxed">
-                Waitlist sudah resmi ditutup karena AllKos v0.10.7 kini sudah bisa langsung diunduh untuk Android (APK & Google Play) dan iOS (IPA).
+                Waitlist sudah resmi ditutup karena AllKos v0.10.8 kini sudah bisa langsung diunduh untuk Android (APK & Google Play) dan iOS (IPA).
               </p>
             </motion.div>
           </header>

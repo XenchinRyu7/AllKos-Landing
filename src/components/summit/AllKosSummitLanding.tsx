@@ -121,7 +121,7 @@ export default function AllKosSummitLanding() {
       loginHref={SITE_INFO.discordUrl}
       waitlistHref="/download"
       hero={{
-        eyebrow: "Rilis v0.10.7",
+        eyebrow: "Rilis v0.10.8",
         eyebrowTag: "Android & iOS",
         eyebrowFaces: [],
         title: ["Satu aplikasi untuk", "hidup anak kos."],
@@ -160,7 +160,7 @@ export default function AllKosSummitLanding() {
       hidePricing={true}
       hideTestimonials={true}
       cta={{
-        title: "Unduh AllKos v0.10.7 sekarang",
+        title: "Unduh AllKos v0.10.8 sekarang",
         text: "Tersedia untuk Android (APK & Google Play) dan iPhone (IPA). Gratis, pribadi, dan bebas iklan.",
         primary: "Unduh Sekarang",
         secondary: "Masuk Discord AllKos",
